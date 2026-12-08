@@ -2,7 +2,7 @@
  * @name Zen Compact — Stealth Obsidian
  * @description Zen Browser Compact Mode (8px bezel & 8px corner arc) + offline-bundled Studio fonts + Stealth Obsidian chat UI, floating squircle Left & Right hover drawers, Top-Left Channel Pill, and Top-Right Voice Card with quick controls.
  * @author 1ps3
- * @version 2.5.2
+ * @version 2.5.3
  * @website https://github.com/1ps3/zen-discord-theme
  * @source https://github.com/1ps3/zen-discord-theme/blob/main/zen-compact.theme.css
  */
@@ -992,8 +992,15 @@ main[class*="chatContent_"] [class*="form_"] [class*="channelBottomBarArea_"] {
   background: transparent !important;
 }
 
-main[class*="chatContent_"] [class*="form_"]::before {
+main[class*="chatContent_"] [class*="form_"]::before,
+main[class*="chatContent_"] [class*="form_"]::after,
+main[class*="chatContent_"] [class*="typing_"]::before,
+main[class*="chatContent_"] [class*="typing_"]::after,
+main[class*="chatContent_"] [class*="chatGradient_"],
+main[class*="chatContent_"] [class*="chatGradientBase_"],
+main[class*="chatContent_"] [class*="chatTypingGradient"] {
   display: none !important;
+  background: none !important;
 }
 
 /* Typing Indicator — tucked cleanly below the composer (never slices over chat messages) */
