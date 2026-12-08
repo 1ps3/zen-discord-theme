@@ -2,7 +2,7 @@
  * @name Zen Compact — Stealth Obsidian
  * @description Zen Browser Compact Mode (8px bezel & 8px corner arc) + offline-bundled Studio fonts + Stealth Obsidian chat UI, floating squircle Left & Right hover drawers, Top-Left Channel Pill, and Top-Right Voice Card with quick controls.
  * @author 1ps3
- * @version 2.5.1
+ * @version 2.5.2
  * @website https://github.com/1ps3/zen-discord-theme
  * @source https://github.com/1ps3/zen-discord-theme/blob/main/zen-compact.theme.css
  */
@@ -979,17 +979,58 @@ main[class*="chatContent_"] [class*="buttonsInner_"] {
 }
 
 /* Stealth Zen Squircle Composer (matches 9px squircle design language — no round pill ends) */
-main[class*="chatContent_"] [class*="form_"],
-main[class*="chatContent_"] [class*="channelBottomBarArea_"] {
-  padding-left: 12px !important;
-  padding-right: 12px !important;
-  padding-bottom: 12px !important;
+main[class*="chatContent_"] [class*="form_"] {
+  position: relative !important;
+  padding: 0 12px 22px 12px !important;
   margin-top: 0 !important;
+  background: transparent !important;
+}
+
+main[class*="chatContent_"] [class*="form_"] [class*="channelBottomBarArea_"] {
+  padding: 0 !important;
+  margin: 0 !important;
   background: transparent !important;
 }
 
 main[class*="chatContent_"] [class*="form_"]::before {
   display: none !important;
+}
+
+/* Typing Indicator — tucked cleanly below the composer (never slices over chat messages) */
+main[class*="chatContent_"] [class*="typing_"] {
+  position: absolute !important;
+  top: auto !important;
+  bottom: 2px !important;
+  left: 14px !important;
+  right: 14px !important;
+  height: 18px !important;
+  padding: 0 4px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center !important;
+  font-size: 11px !important;
+  line-height: 18px !important;
+  color: var(--zen-text-muted) !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+
+main[class*="chatContent_"] [class*="typing_"] strong {
+  color: var(--zen-text-secondary) !important;
+  font-weight: 500 !important;
+}
+
+main[class*="chatContent_"] [class*="typing_"] [class*="typingDots_"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+}
+
+main[class*="chatContent_"] [class*="typing_"] [class*="dots_"] {
+  transform: scale(0.8) !important;
+  opacity: 0.7 !important;
 }
 
 main[class*="chatContent_"] [class*="channelTextArea_"] {
