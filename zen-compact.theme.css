@@ -1,8 +1,8 @@
 /**
- * @name Zen Compact — Stealth Obsidian
- * @description Zen Browser Compact Mode (8px bezel & 8px corner arc) + offline-bundled Studio fonts + Stealth Obsidian chat UI, floating squircle Left & Right hover drawers, Top-Left Channel Pill, and Top-Right Voice Card with quick controls.
+ * @name Zen Compact — Human Interface v3
+ * @description Zen Browser Compact Mode (soft floating 13px inset canvas) + Human Interface Kit v3 skin (quiet elevated pills, earned glow cards, Apple flat controls, clean Title Case typography, and expand-on-use scrollbars) with offline-bundled Studio fonts, floating Left & Right hover drawers, Top-Left Channel Pill, Ghost Emoji reactions, and Top-Right Voice Card.
  * @author 1ps3
- * @version 2.5.4
+ * @version 3.0.0
  * @website https://github.com/1ps3/zen-discord-theme
  * @source https://github.com/1ps3/zen-discord-theme/blob/main/zen-compact.theme.css
  */
@@ -35,7 +35,7 @@
 }
 
 /* ==========================================================================
-   1. STEALTH OBSIDIAN TOKENS (1:1 Match to Showcase & studio-theme.css)
+   1. HUMAN INTERFACE KIT v3 TOKENS (Stealth Obsidian + Soft Floating Canvas)
    ========================================================================== */
 :root,
 html,
@@ -44,56 +44,75 @@ html.visual-refresh,
 .visual-refresh,
 .theme-dark,
 #app-mount {
-  /* Bundled Studio Typography */
-  --zen-font-ui: "Studio Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --zen-font-display: "Studio Space Grotesk", "Studio Inter", sans-serif;
-  --zen-font-mono: "Studio JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  /* Bundled Studio Typography + Geist preference */
+  --zen-font-ui: "Geist", "Studio Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --zen-font-display: "Geist", "Studio Inter", "Studio Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --zen-font-mono: "Geist Mono", "Studio JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 
   --font-primary: var(--zen-font-ui) !important;
   --font-display: var(--zen-font-display) !important;
   --font-headline: var(--zen-font-display) !important;
   --font-code: var(--zen-font-mono) !important;
 
-  /* Exact Showcase Stealth Obsidian surfaces (zero blue tint!) */
-  --zen-frame-color: #060607;      /* Deep matte black Zen outer bezel */
-  --zen-rail-bg: #090909;          /* Server rail & bottom user pod */
-  --zen-chat-bg: #0d0d0f;          /* Exact Stealth Zen neutral matte chat canvas */
-  --zen-bar-bg: #111113;           /* Left & right floating drawer surface */
-  --zen-card-bg: #161618;          /* Cards, hover rows, Channel Pill, Voice Roster */
-  --zen-panel-bg: #1b1b1d;         /* Selected channel row & raised pills */
-  --zen-inset-bg: #121213;         /* Code blocks & recessed wells */
+  /* Human Interface Kit v3 Soft Canvas & Obsidian Surfaces (zero blue tint!) */
+  --zen-frame-color: #101014;      /* --hi-shell-bg: Soft matte obsidian outer shell */
+  --zen-rail-bg: #0c0c0f;          /* Server rail surface */
+  --zen-chat-bg: #0c0c0f;          /* --hi-canvas-bg: Deep neutral matte inset chat canvas */
+  --zen-bar-bg: #101014;           /* Left & right floating drawer surface */
+  --zen-card-bg: #161618;          /* --bg-card: Floating pills, Voice Card, embeds, menus */
+  --zen-panel-bg: #1b1b1d;         /* --bg-panel: Raised surfaces */
+  --zen-hover-bg: #252527;         /* --bg-hover: Quiet hover surface */
+  --zen-pill-bg: #2e2e36;          /* --hi-pill-bg: Quiet elevated active pill */
+  --zen-well-bg: rgba(255, 255, 255, 0.028); /* --hi-well-bg: Quiet borderless well */
+  --zen-inset-bg: #121213;         /* --bg-inset: Code blocks & recessed inputs */
+  --zen-neutral-sheen: rgba(255, 255, 255, 0.038); /* --hi-neutral-sheen */
 
-  /* Crisp single hairlines */
-  --zen-viewport-border: rgba(255, 255, 255, 0.09);
-  --zen-border-color: rgba(255, 255, 255, 0.07);
-  --zen-border-faint: rgba(255, 255, 255, 0.05);
+  /* Flat Apple macOS button tokens */
+  --zen-btn-bg: rgba(255, 255, 255, 0.09);
+  --zen-btn-hover: rgba(255, 255, 255, 0.145);
+
+  /* Crisp single hairlines (zero double outlines) */
+  --zen-viewport-border: rgba(255, 255, 255, 0.065);
+  --zen-border-color: rgba(255, 255, 255, 0.065);
+  --zen-border-strong: #38383b;
+  --zen-border-faint: rgba(255, 255, 255, 0.045);
 
   /* Text hierarchy */
   --zen-text-primary: #f2f2f2;
-  --zen-text-body: #d4d4d8;
+  --zen-text-body: #d8d8dc;
   --zen-text-secondary: #9c9c9c;
   --zen-text-muted: #6e6e6e;
 
-  /* Semantic studio accents */
-  --zen-ok: #3ee07f;
+  /* Semantic Apple / Studio accents */
+  --zen-ok: #30d158;
+  --zen-ok-glow: #3ee07f;
   --zen-cyan: #38bdf8;
-  --zen-danger: #ff5a52;
+  --zen-warn: #f5b83d;
+  --zen-danger: #ff453a;
+  --zen-danger-text: #ff6961;
 
-  /* Elevation shadows */
+  /* Soft elevation shadows (Human Kit v3) */
+  --zen-card-shadow:
+    inset 0 1px 16px rgba(255, 255, 255, 0.025),
+    0 4px 16px rgba(0, 0, 0, 0.18),
+    0 1px 3px rgba(0, 0, 0, 0.12);
   --zen-shadow-float:
     inset 0 1px 12px rgba(255, 255, 255, 0.03),
-    0 12px 32px rgba(0, 0, 0, 0.54),
-    0 2px 6px rgba(0, 0, 0, 0.28);
-  --zen-shadow-drawer: rgba(0, 0, 0, 0.76);
+    0 12px 32px rgba(0, 0, 0, 0.46),
+    0 2px 6px rgba(0, 0, 0, 0.24);
+  --zen-pill-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  --zen-shadow-drawer: rgba(0, 0, 0, 0.62);
 
-  /* Corner-safe floating scrollbar */
-  --zen-scrollbar-thumb: rgba(255, 255, 255, 0.16);
-  --zen-scrollbar-thumb-hover: rgba(255, 255, 255, 0.3);
+  /* Expand-on-use auto-hiding scrollbar tokens */
+  --zen-scrollbar-thumb: rgba(255, 255, 255, 0.22);
+  --zen-scrollbar-thumb-hover: rgba(255, 255, 255, 0.42);
+  --zen-scrollbar-thumb-active: rgba(255, 255, 255, 0.56);
 
-  /* Zen Compact geometry (8px bezel & matching squircle corner arc everywhere) */
-  --zen-frame-width: 8px;
-  --zen-radius: 8px;
-  --zen-card-radius: 9px;
+  /* Zen Compact + Human Kit v3 geometry (10px soft shell bezel & 13px inset canvas radius) */
+  --zen-frame-width: 10px;
+  --zen-radius: 13px;
+  --zen-card-radius: 10px;
+  --zen-control-radius: 8px;
   --zen-hover-edge: 12px;
   --zen-titlebar-height: 36px;
   --zen-guilds-width: 62px;
@@ -110,7 +129,7 @@ html.visual-refresh,
   --zen-close-delay: 0.14s;
   --zen-easing: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Map Discord dark surface tokens to neutral Stealth Obsidian */
+  /* Map Discord dark surface tokens to Human Interface Kit v3 Obsidian */
   --bg-base-primary: var(--zen-chat-bg) !important;
   --bg-base-secondary: var(--zen-bar-bg) !important;
   --bg-base-tertiary: var(--zen-frame-color) !important;
@@ -126,7 +145,7 @@ html.visual-refresh,
   --background-base-low: var(--zen-bar-bg) !important;
   --background-base-lowest: var(--zen-frame-color) !important;
   --chat-background-default: var(--zen-chat-bg) !important;
-  --channeltextarea-background: #141416 !important;
+  --channeltextarea-background: #131317 !important;
   --text-normal: var(--zen-text-body) !important;
   --text-primary: var(--zen-text-primary) !important;
   --text-secondary: var(--zen-text-secondary) !important;
@@ -139,9 +158,9 @@ html.visual-refresh,
   --interactive-active: var(--zen-text-primary) !important;
   --border-subtle: var(--zen-border-color) !important;
   --border-faint: var(--zen-border-faint) !important;
-  --background-modifier-hover: rgba(255, 255, 255, 0.04) !important;
-  --background-modifier-active: rgba(255, 255, 255, 0.07) !important;
-  --background-modifier-selected: rgba(255, 255, 255, 0.08) !important;
+  --background-modifier-hover: rgba(255, 255, 255, 0.045) !important;
+  --background-modifier-active: rgba(255, 255, 255, 0.08) !important;
+  --background-modifier-selected: var(--zen-pill-bg) !important;
   --background-mentioned: rgba(56, 189, 248, 0.065) !important;
   --background-mentioned-hover: rgba(56, 189, 248, 0.1) !important;
 }
@@ -213,21 +232,21 @@ body,
   contain: none !important;
 }
 
-/* Pure Neutral Matte #0d0d0f Chat Viewport (strips Discord's bluish overlay gradient) */
+/* Soft Floating Inset Canvas (#0c0c0f inside #101014 shell, 13px radius, crisp 1px border) */
 [class*="base_"] > [class*="content_"] > [class*="page_"] main[class*="chatContent_"] {
   position: relative !important;
   width: 100% !important;
   max-width: 100% !important;
   height: 100% !important;
-  background: var(--zen-chat-bg) !important;
+  background-color: var(--zen-chat-bg) !important;
   background-image: none !important;
   border-radius: var(--zen-radius) !important;
   border: 1px solid var(--zen-viewport-border) !important;
   box-sizing: border-box !important;
   overflow: hidden !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 6px 20px rgba(0, 0, 0, 0.4) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    0 4px 18px rgba(0, 0, 0, 0.14) !important;
 }
 
 main[class*="chatContent_"] [class*="messagesWrapper_"],
@@ -322,11 +341,17 @@ main[class*="chatContent_"] [class*="scroller_"] {
   box-sizing: border-box !important;
   z-index: 185 !important;
 
-  /* Clean neutral #161618 Showcase pill (no glow — glow is reserved for Voice!) */
+  /* Human Kit v3 neutral card pill + subtle overhead specular sheen (glow reserved for Voice!) */
   background-color: var(--zen-card-bg) !important;
-  background-image: none !important;
-  border: 1px solid rgba(255, 255, 255, 0.085) !important;
-  border-radius: 10px !important;
+  background-image: radial-gradient(
+    80% 48px at 50% 0px,
+    var(--zen-neutral-sheen) 0%,
+    transparent 100%
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-clip: padding-box !important;
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
+  border-radius: var(--zen-card-radius) !important;
   box-shadow: var(--zen-shadow-float) !important;
   overflow: hidden !important;
   transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
@@ -340,7 +365,7 @@ main[class*="chatContent_"] [class*="scroller_"] {
   max-width: calc(100vw - 40px) !important;
   padding: 0 8px 0 10px !important;
   z-index: 198 !important;
-  border-color: rgba(255, 255, 255, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
   overflow: visible !important;
 }
 
@@ -432,7 +457,7 @@ main[class*="chatContent_"] [class*="scroller_"] {
   display: none !important;
 }
 
-/* Crisp 12px Medium Studio Inter channel & DM name (centered + ellipsis) */
+/* Crisp 12.5px Medium Title-Case channel & DM name (centered + ellipsis) */
 [class*="base_"] [class*="page_"] [class*="subtitleContainer_"] h1,
 [class*="base_"] [class*="page_"] [class*="subtitleContainer_"] [class*="titleWrapper_"] > *,
 [class*="base_"] [class*="page_"] [class*="subtitleContainer_"] [class*="children_"] [class*="title_"],
@@ -451,9 +476,10 @@ main[class*="chatContent_"] [class*="scroller_"] {
   white-space: nowrap !important;
   text-align: left !important;
   font-family: var(--zen-font-ui) !important;
-  font-size: 12px !important;
+  font-size: 12.5px !important;
   font-weight: 500 !important;
-  letter-spacing: -0.005em !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
   line-height: 1.25 !important;
   color: var(--zen-text-primary) !important;
 }
@@ -508,18 +534,20 @@ main[class*="chatContent_"] [class*="scroller_"] {
 [class*="base_"] [class*="page_"] [class*="subtitleContainer_"] [class*="searchBar_"] {
   background-color: var(--zen-inset-bg) !important;
   border: 1px solid var(--zen-border-color) !important;
-  border-radius: 6px !important;
+  border-radius: 7px !important;
   height: 22px !important;
   width: 116px !important;
   margin: 0 !important;
-  padding: 0 6px !important;
+  padding: 0 7px !important;
   box-sizing: border-box !important;
-  transition: width 0.16s var(--zen-easing), border-color 0.16s ease !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22) !important;
+  transition: width 0.16s var(--zen-easing), border-color 0.16s ease, box-shadow 0.16s ease !important;
 }
 
 [class*="base_"] [class*="page_"] [class*="subtitleContainer_"] [class*="searchBar_"]:focus-within {
   width: 184px !important;
   border-color: rgba(56, 189, 248, 0.4) !important;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.12) !important;
 }
 
 
@@ -799,20 +827,20 @@ main[class*="chatContent_"] [class*="mentioned_"]:hover {
   background-color: rgba(56, 189, 248, 0.1) !important;
 }
 
-/* Centered hairline date dividers in Space Grotesk */
+/* Centered hairline date dividers in Human Kit v3 Eyebrow typography */
 main[class*="chatContent_"] [class*="divider_"] {
-  border-top-color: rgba(255, 255, 255, 0.06) !important;
+  border-top-color: rgba(255, 255, 255, 0.055) !important;
   margin-left: 18px !important;
   margin-right: 18px !important;
 }
 
 main[class*="chatContent_"] [class*="divider_"] [class*="content_"] {
   background-color: var(--zen-chat-bg) !important;
-  font-family: var(--zen-font-display) !important;
-  font-size: 9.5px !important;
-  font-weight: 700 !important;
+  font-family: var(--zen-font-ui) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
   text-transform: uppercase !important;
-  letter-spacing: 1.4px !important;
+  letter-spacing: 0.06em !important;
   color: var(--zen-text-muted) !important;
   padding: 2px 10px !important;
 }
@@ -873,9 +901,16 @@ main[class*="chatContent_"] [class*="fileWrapper_"],
 main[class*="chatContent_"] [class*="attachment_"],
 main[class*="chatContent_"] [class*="embedFull_"] {
   background-color: var(--zen-card-bg) !important;
+  background-image: radial-gradient(
+    80% 95px at 50% 0px,
+    var(--zen-neutral-sheen) 0%,
+    transparent 100%
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-clip: padding-box !important;
   border: 1px solid var(--zen-border-color) !important;
-  border-radius: 10px !important;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.24) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--zen-card-shadow) !important;
 }
 
 main[class*="chatContent_"] [class*="imageWrapper_"],
@@ -884,7 +919,7 @@ main[class*="chatContent_"] [class*="wrapper_"] video {
   border-radius: 10px !important;
 }
 
-/* Ghost Emoji + Corner Counter Badge reactions (outer box appears on hover only) */
+/* Ghost Emoji + Corner Counter Badge reactions (outer flat matte pill appears on hover only) */
 main[class*="chatContent_"] [class*="reactions_"] {
   gap: 4px !important;
   margin-top: 4px !important;
@@ -900,9 +935,9 @@ main[class*="chatContent_"] [class*="reaction_"] {
   background-color: transparent !important;
   background-image: none !important;
   border: 1px solid transparent !important;
-  border-radius: 6px !important;
+  border-radius: 7px !important;
   overflow: visible !important;
-  transition: background-color 0.14s ease, border-color 0.14s ease !important;
+  transition: background-color 0.12s ease, transform 0.08s ease !important;
 }
 
 main[class*="chatContent_"] [class*="reactionInner_"] {
@@ -922,8 +957,12 @@ main[class*="chatContent_"] [class*="reaction_"] [class*="emoji"] {
 }
 
 main[class*="chatContent_"] [class*="reaction_"]:hover {
-  background-color: var(--zen-card-bg) !important;
-  border-color: rgba(255, 255, 255, 0.1) !important;
+  background-color: var(--zen-btn-bg) !important;
+  border-color: transparent !important;
+}
+
+main[class*="chatContent_"] [class*="reaction_"]:active {
+  transform: translateY(1px) !important;
 }
 
 main[class*="chatContent_"] [class*="reactionMe_"] {
@@ -933,8 +972,8 @@ main[class*="chatContent_"] [class*="reactionMe_"] {
 }
 
 main[class*="chatContent_"] [class*="reactionMe_"]:hover {
-  background-color: var(--zen-card-bg) !important;
-  border-color: rgba(56, 189, 248, 0.28) !important;
+  background-color: rgba(56, 189, 248, 0.12) !important;
+  border-color: transparent !important;
 }
 
 main[class*="chatContent_"] [class*="reactionCount_"] {
@@ -943,28 +982,29 @@ main[class*="chatContent_"] [class*="reactionCount_"] {
   bottom: 0 !important;
   min-width: 14px !important;
   height: 14px !important;
-  padding: 0 3px !important;
+  padding: 0 3.5px !important;
   margin: 0 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   box-sizing: border-box !important;
-  border-radius: 4px !important;
-  background-color: #18181b !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 5px !important;
+  background-color: var(--zen-pill-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35) !important;
   font-family: var(--zen-font-mono) !important;
   font-variant-numeric: tabular-nums !important;
   font-size: 9.5px !important;
   font-weight: 600 !important;
   line-height: 1 !important;
-  color: var(--zen-text-secondary) !important;
+  color: #e4e4e7 !important;
   pointer-events: none !important;
   transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease !important;
 }
 
 main[class*="chatContent_"] [class*="reactionMe_"] [class*="reactionCount_"] {
-  background-color: #0c2230 !important;
-  border-color: rgba(56, 189, 248, 0.5) !important;
+  background-color: #132836 !important;
+  border-color: rgba(56, 189, 248, 0.42) !important;
   color: #7dd3fc !important;
 }
 
@@ -975,18 +1015,22 @@ main[class*="chatContent_"] [class*="reactionBtn_"] {
   min-height: 26px !important;
   margin: 0 !important;
   padding: 0 !important;
-  border-radius: 6px !important;
+  border-radius: 7px !important;
   background-color: transparent !important;
   border: 1px solid transparent !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  transition: background-color 0.14s ease, border-color 0.14s ease !important;
+  transition: background-color 0.12s ease, transform 0.08s ease !important;
 }
 
 main[class*="chatContent_"] [class*="reactionBtn_"]:hover {
-  background-color: var(--zen-card-bg) !important;
-  border-color: var(--zen-border-color) !important;
+  background-color: var(--zen-btn-bg) !important;
+  border-color: transparent !important;
+}
+
+main[class*="chatContent_"] [class*="reactionBtn_"]:active {
+  transform: translateY(1px) !important;
 }
 
 main[class*="chatContent_"] [class*="reactionBtn_"] svg {
@@ -996,9 +1040,31 @@ main[class*="chatContent_"] [class*="reactionBtn_"] svg {
 
 main[class*="chatContent_"] [class*="buttonsInner_"] {
   background-color: var(--zen-card-bg) !important;
-  border: 1px solid var(--zen-border-color) !important;
-  border-radius: 10px !important;
+  background-image: radial-gradient(
+    80% 42px at 50% 0px,
+    var(--zen-neutral-sheen) 0%,
+    transparent 100%
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-clip: padding-box !important;
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
+  border-radius: var(--zen-card-radius) !important;
   box-shadow: var(--zen-shadow-float) !important;
+  padding: 2px !important;
+  gap: 2px !important;
+}
+
+main[class*="chatContent_"] [class*="buttonsInner_"] [class*="button_"] {
+  border-radius: 7px !important;
+  transition: background-color 0.12s ease, transform 0.08s ease !important;
+}
+
+main[class*="chatContent_"] [class*="buttonsInner_"] [class*="button_"]:hover {
+  background-color: var(--zen-btn-bg) !important;
+}
+
+main[class*="chatContent_"] [class*="buttonsInner_"] [class*="button_"]:active {
+  transform: translateY(1px) !important;
 }
 
 /* Stealth Zen Squircle Composer (matches 9px squircle design language — no round pill ends) */
@@ -1072,22 +1138,22 @@ main[class*="chatContent_"] [class*="channelTextArea_"] {
 
 main[class*="chatContent_"] [class*="channelTextArea_"] [class*="scrollableContainer_"],
 main[class*="chatContent_"] [class*="channelTextArea_"] [class*="themedBackground_"] {
-  background-color: #141416 !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  border-radius: var(--zen-card-radius) !important;
+  background-color: #131317 !important;
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
+  border-radius: 11px !important;
   padding: 0 6px !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.035),
-    0 6px 20px rgba(0, 0, 0, 0.34) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    0 4px 16px rgba(0, 0, 0, 0.24) !important;
   transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
 }
 
 main[class*="chatContent_"] [class*="channelTextArea_"] [class*="scrollableContainer_"]:focus-within,
 main[class*="chatContent_"] [class*="channelTextArea_"] [class*="themedBackground_"]:focus-within {
-  border-color: rgba(56, 189, 248, 0.4) !important;
+  border-color: rgba(56, 189, 248, 0.36) !important;
   box-shadow:
-    0 0 0 3px rgba(56, 189, 248, 0.08),
-    0 8px 24px rgba(0, 0, 0, 0.42) !important;
+    0 0 0 2px rgba(56, 189, 248, 0.1),
+    0 6px 20px rgba(0, 0, 0, 0.32) !important;
 }
 
 main[class*="chatContent_"] [class*="channelTextArea_"] [class*="buttons_"],
@@ -1115,7 +1181,7 @@ main[class*="chatContent_"] [class*="attachedBars_"] {
   margin: 0 18px !important;
 }
 
-/* Centered, compact Stealth Obsidian "New Messages" & "Jump to Present" studio pills
+/* Centered, compact Human Kit v3 "New Messages" & "Jump to Present" pills
    (sits cleanly between the top-left Channel Pill and top-right Voice Roster Card) */
 main[class*="chatContent_"] [class*="newMessagesBar_"] {
   top: 12px !important;
@@ -1127,14 +1193,17 @@ main[class*="chatContent_"] [class*="newMessagesBar_"] {
   height: 32px !important;
   min-height: 32px !important;
   padding: 0 10px 0 14px !important;
-  border-radius: 10px !important;
+  border-radius: var(--zen-card-radius) !important;
   background-color: var(--zen-card-bg) !important;
   background-image: radial-gradient(
-    80% 42px at 50% 0px,
-    rgba(56, 189, 248, 0.12) 0%,
+    82% 48px at 50% 0px,
+    rgba(56, 189, 248, 0.13) 0%,
+    rgba(56, 189, 248, 0.04) 55%,
     transparent 100%
   ) !important;
-  border: 1px solid rgba(56, 189, 248, 0.25) !important;
+  background-repeat: no-repeat !important;
+  background-clip: padding-box !important;
+  border: 1px solid rgba(56, 189, 248, 0.24) !important;
   box-shadow: var(--zen-shadow-float) !important;
   gap: 10px !important;
 }
@@ -1149,9 +1218,16 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] {
   height: 32px !important;
   min-height: 32px !important;
   padding: 0 10px 0 14px !important;
-  border-radius: 10px !important;
+  border-radius: var(--zen-card-radius) !important;
   background-color: var(--zen-card-bg) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background-image: radial-gradient(
+    80% 48px at 50% 0px,
+    var(--zen-neutral-sheen) 0%,
+    transparent 100%
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-clip: padding-box !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
   box-shadow: var(--zen-shadow-float) !important;
   gap: 10px !important;
 }
@@ -1159,20 +1235,23 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] {
 main[class*="chatContent_"] [class*="newMessagesBar_"] button,
 main[class*="chatContent_"] [class*="jumpToPresentBar_"] button {
   font-family: var(--zen-font-ui) !important;
-  font-size: 11.5px !important;
+  font-size: 12px !important;
   font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
   color: var(--zen-text-body) !important;
-  height: 30px !important;
-  padding: 0 6px !important;
+  height: 28px !important;
+  padding: 0 7px !important;
+  border-radius: 7px !important;
 }
 
 main[class*="chatContent_"] [class*="newMessagesBar_"] button:last-child,
 main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
-  font-family: var(--zen-font-mono) !important;
-  font-size: 10px !important;
+  font-family: var(--zen-font-ui) !important;
+  font-size: 12px !important;
   font-weight: 600 !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.5px !important;
+  text-transform: none !important;
+  letter-spacing: -0.01em !important;
   color: var(--zen-cyan) !important;
 }
 
@@ -1203,15 +1282,15 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   margin: 0 !important;
   padding: 0 !important;
   box-sizing: border-box !important;
-  border-radius: 10px !important;
-  border: 1px solid rgba(255, 255, 255, 0.085) !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
 
-  /* Matched to Showcase Voice Pill + soft radial emerald glow from top-left */
+  /* Human Kit v3 Earned Emerald Glow Card (13% -> 4% -> 0%, padding-box clipped) */
   background-color: var(--zen-card-bg) !important;
   background-image: radial-gradient(
-    90% 85px at 15% 0px,
-    rgba(62, 224, 127, 0.16) 0%,
-    rgba(62, 224, 127, 0.045) 55%,
+    82% 76px at 50% 0px,
+    rgba(62, 224, 127, 0.13) 0%,
+    rgba(62, 224, 127, 0.04) 55%,
     transparent 100%
   ) !important;
   background-repeat: no-repeat !important;
@@ -1242,7 +1321,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
 }
 
 [class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]):hover {
-  border-color: rgba(62, 224, 127, 0.28) !important;
+  border-color: rgba(62, 224, 127, 0.24) !important;
 }
 
 [class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="modeConnected_"] {
@@ -1262,7 +1341,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   background-image: none !important;
   border: none !important;
   border-radius: 0 !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.065) !important;
+  border-bottom: 1px solid var(--zen-border-faint) !important;
   box-shadow: none !important;
   transition: background-color 0.14s ease !important;
 }
@@ -1336,7 +1415,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   pointer-events: auto !important;
   /* 34px slot between header & user list for the 4 voice shortcut pills (`Mute · Deafen · Stream · Disconnect`) */
   margin: 34px 0 0 0 !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.065) !important;
+  border-top: 1px solid var(--zen-border-faint) !important;
   padding: 6px 10px 8px 10px !important;
   max-height: var(--zen-voice-users-max-height) !important;
   overflow-y: auto !important;
@@ -1464,10 +1543,12 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  border-radius: 6px !important;
-  background-color: rgba(255, 255, 255, 0.045) !important;
-  border: 1px solid rgba(255, 255, 255, 0.07) !important;
-  color: var(--zen-text-secondary) !important;
+  border-radius: 7px !important;
+  background-color: var(--zen-btn-bg) !important;
+  background-clip: padding-box !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  color: #f5f5f7 !important;
   pointer-events: auto !important;
 
   /* Lockstep GPU counter-transform matching the Top-Right Voice Card */
@@ -1475,9 +1556,9 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   will-change: transform !important;
   transition:
     transform var(--zen-transition-speed) var(--zen-easing) var(--zen-close-delay),
-    background-color 0.14s ease,
-    border-color 0.14s ease,
-    color 0.14s ease !important;
+    background-color 0.12s ease,
+    color 0.12s ease,
+    filter 0.1s ease !important;
 }
 
 /* Exact 4 horizontal slots across the 214px Voice Card (12px outer padding + 6px gaps) */
@@ -1493,12 +1574,12 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
 [class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="actionButtons_"] > button:nth-of-type(2) {
   left: calc(100vw - var(--zen-voice-card-width) - var(--zen-frame-width) + 98px) !important;
 }
-/* 4. Disconnect */
+/* 4. Disconnect (Human Kit v3 Flat Apple Red Tinted Pill) */
 [class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) button[aria-label*="Disconnect" i] {
   left: calc(100vw - var(--zen-voice-card-width) - var(--zen-frame-width) + 147px) !important;
-  color: #ff6b63 !important;
-  background-color: rgba(255, 90, 82, 0.1) !important;
-  border-color: rgba(255, 90, 82, 0.22) !important;
+  color: var(--zen-danger-text) !important;
+  background-color: rgba(255, 69, 58, 0.22) !important;
+  border-color: transparent !important;
 }
 
 /* Dead-center inner wrappers, Lottie icons & SVGs inside all 4 shortcut pills */
@@ -1537,14 +1618,27 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
 [class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="buttons_"] button[aria-label*="Mute" i]:hover,
 [class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="buttons_"] button[aria-label*="Deafen" i]:hover,
 [class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="actionButtons_"] > button:nth-of-type(2):hover {
-  background-color: rgba(255, 255, 255, 0.1) !important;
-  border-color: rgba(255, 255, 255, 0.14) !important;
-  color: var(--zen-text-primary) !important;
+  background-color: var(--zen-btn-hover) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+}
+
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="buttons_"] button[aria-label*="Mute" i][aria-checked="true"],
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="buttons_"] button[aria-label*="Deafen" i][aria-checked="true"] {
+  background-color: rgba(255, 69, 58, 0.22) !important;
+  color: var(--zen-danger-text) !important;
+}
+
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="buttons_"] button[aria-label*="Mute" i]:active,
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="buttons_"] button[aria-label*="Deafen" i]:active,
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="actionButtons_"] > button:nth-of-type(2):active,
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) button[aria-label*="Disconnect" i]:active {
+  filter: brightness(0.88) !important;
 }
 
 [class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) button[aria-label*="Disconnect" i]:hover {
-  background-color: rgba(255, 90, 82, 0.22) !important;
-  border-color: rgba(255, 90, 82, 0.4) !important;
+  background-color: rgba(255, 69, 58, 0.3) !important;
+  border-color: transparent !important;
   color: #ff8079 !important;
 }
 
@@ -1603,15 +1697,17 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   height: 70px !important;
   z-index: 179 !important;
   box-sizing: border-box !important;
-  border-radius: 10px !important;
-  border: 1px solid rgba(255, 255, 255, 0.085) !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
   background-color: var(--zen-card-bg) !important;
   background-image: radial-gradient(
-    90% 70px at 15% 0px,
-    rgba(62, 224, 127, 0.16) 0%,
-    rgba(62, 224, 127, 0.045) 55%,
+    82% 70px at 50% 0px,
+    rgba(62, 224, 127, 0.13) 0%,
+    rgba(62, 224, 127, 0.04) 55%,
     transparent 100%
   ) !important;
+  background-repeat: no-repeat !important;
+  background-clip: padding-box !important;
   box-shadow: var(--zen-shadow-float) !important;
   pointer-events: none !important;
   transform: translate3d(calc(var(--zen-guilds-width) + var(--zen-channels-width) + var(--zen-frame-width) + 32px), 0, 0) !important;
@@ -1705,7 +1801,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   z-index: 250 !important;
 
   background-color: var(--zen-frame-color) !important;
-  border-bottom: 1px solid var(--zen-border-color) !important;
+  border-bottom: none !important;
   overflow: visible !important;
 
   transform: translate3d(0, -100%, 0) !important;
@@ -1793,9 +1889,14 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   padding: 2px 10px !important;
   margin: 0 !important;
   transform: translateY(7px) !important;
-  border-radius: 6px !important;
-  background-color: rgba(255, 255, 255, 0.04) !important;
-  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 7px !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid transparent !important;
+  font-family: var(--zen-font-ui) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
   -webkit-app-region: drag !important;
 }
 
@@ -1908,15 +2009,15 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   transition: width 0s linear calc(var(--zen-transition-speed) + var(--zen-open-delay)) !important;
 }
 
-/* --- 7A. Server Rail (#090909 Pod + 38px Squircle Tiles + Fixed 16px Voice Badge) --- */
+/* --- 7A. Server Rail (#0c0c0f Pod + 38px Squircle Tiles + Fixed 16px Voice Badge) --- */
 [class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"]) [class*="guilds_"] {
   width: var(--zen-guilds-width) !important;
   min-width: var(--zen-guilds-width) !important;
   background-color: var(--zen-rail-bg) !important;
   border: 1px solid var(--zen-viewport-border) !important;
-  border-right: 1px solid var(--zen-border-color) !important;
+  border-right: 1px solid var(--zen-border-faint) !important;
   border-radius: var(--zen-radius) 0 0 var(--zen-radius) !important;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.56) !important;
   padding-top: 10px !important;
   height: 100% !important;
   box-sizing: border-box !important;
@@ -1975,7 +2076,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   border-radius: 0 4px 4px 0 !important;
 }
 
-/* --- 7B. Channel List (Quiet 12px Non-Bold Text + Squircle Pill Cards w/ Top-Left Radial Glow) --- */
+/* --- 7B. Channel List (Human Kit v3 Quiet Nav Items + Elevated #2e2e36 Active Pill) --- */
 [class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] {
   flex: 1 1 auto !important;
   width: var(--zen-channels-width) !important;
@@ -1983,16 +2084,23 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   height: 100% !important;
   box-sizing: border-box !important;
   background-color: var(--zen-bar-bg) !important;
+  background-image: radial-gradient(
+    80% 95px at 50% 0px,
+    var(--zen-neutral-sheen) 0%,
+    transparent 100%
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-clip: padding-box !important;
   border: 1px solid var(--zen-viewport-border) !important;
   border-left: none !important;
   border-radius: 0 var(--zen-radius) var(--zen-radius) 0 !important;
-  box-shadow: 12px 12px 28px rgba(0, 0, 0, 0.72) !important;
+  box-shadow: 12px 12px 28px rgba(0, 0, 0, 0.56) !important;
   overflow: hidden !important;
 }
 
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] nav[class*="container_"],
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="privateChannels_"] {
-  background-color: var(--zen-bar-bg) !important;
+  background-color: transparent !important;
 }
 
 /* Keep channel scroller transparent so server banners behind it are never covered! */
@@ -2000,12 +2108,12 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   background-color: transparent !important;
 }
 
-/* Server title header (transparent over server banners!) */
+/* Server title header (Zero sharp chrome divider — transparent over server banners!) */
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] header[class*="header_"] {
-  background-color: var(--zen-bar-bg) !important;
-  border-bottom: 1px solid var(--zen-border-faint) !important;
+  background-color: transparent !important;
+  border-bottom: none !important;
   box-shadow: none !important;
-  height: 42px !important;
+  height: 44px !important;
 }
 
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="hasBanner_"] header[class*="header_"] {
@@ -2034,41 +2142,41 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] header[class*="header_"] h1,
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] header[class*="header_"] [class*="name_"] {
   font-family: var(--zen-font-display) !important;
-  font-size: 11.5px !important;
+  font-size: 14px !important;
   font-weight: 600 !important;
-  text-transform: uppercase !important;
-  letter-spacing: 1px !important;
+  text-transform: none !important;
+  letter-spacing: -0.015em !important;
   color: var(--zen-text-primary) !important;
 }
 
-/* Category labels (`TEXT`, `VOICE`) in quiet JetBrains Mono 9.5px Uppercase */
+/* Category labels (`TEXT`, `VOICE`) in Human Kit v3 Eyebrow typography (10.5px Uppercase) */
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] h3,
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="wrapperCommon_"] [class*="name_"] {
-  font-family: var(--zen-font-mono) !important;
-  font-size: 9.5px !important;
-  font-weight: 500 !important;
+  font-family: var(--zen-font-ui) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
   text-transform: uppercase !important;
-  letter-spacing: 0.08em !important;
+  letter-spacing: 0.06em !important;
   color: var(--zen-text-muted) !important;
 }
 
 /* ALL sidebar channel rows (excluding the permanently floating Top-Right Voice Card):
-   9px squircle pill geometry — zero sharp square boxes! */
+   Human Kit v3 `.hi-nav-item` 8px radius geometry */
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]) {
   margin: 2px 8px !important;
   padding: 0 !important;
-  border-radius: var(--zen-card-radius) !important;
+  border-radius: var(--zen-control-radius) !important;
   border: 1px solid transparent !important;
   background-color: transparent !important;
   background-clip: padding-box !important;
   overflow: hidden !important;
-  transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease !important;
+  transition: background-color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease !important;
 }
 
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]) [class*="link_"] {
   padding: 5px 10px !important;
   margin: 0 !important;
-  border-radius: var(--zen-card-radius) !important;
+  border-radius: var(--zen-control-radius) !important;
   background: transparent !important;
   text-align: left !important;
 }
@@ -2097,68 +2205,72 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   height: 13px !important;
 }
 
-/* Sleek 12px non-bold channel names matching the voice call user list (`name_`, `overflow_`, child spans) */
+/* Sleek 12.5px Medium channel names matching Human Kit v3 `.hi-nav-item` */
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]) [class*="name_"],
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]) [class*="name_"] *,
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]) [class*="overflow_"],
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]) [class*="linkTop_"] > div:not([class*="iconContainer_"]):not([class*="children_"]) {
   font-family: var(--zen-font-ui) !important;
-  font-size: 12px !important;
-  font-weight: 400 !important;
-  letter-spacing: 0 !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.005em !important;
   line-height: 1.3 !important;
   text-align: left !important;
-  color: #9c9c9c !important;
+  color: var(--zen-text-secondary) !important;
 }
 
-/* Hover channel pill: subtle #161618 card + faint top-left studio sheen */
+/* Hover channel pill: clean flat matte `--bg-hover` (#252527) */
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]):hover {
-  background-color: var(--zen-card-bg) !important;
-  background-image: radial-gradient(
-    90% 130% at 0% 0%,
-    rgba(255, 255, 255, 0.05) 0%,
-    transparent 75%
-  ) !important;
-  border-color: rgba(255, 255, 255, 0.065) !important;
+  background-color: var(--zen-hover-bg) !important;
+  background-image: none !important;
+  border-color: transparent !important;
 }
 
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]):hover [class*="name_"],
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]):hover [class*="name_"] *,
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]):hover [class*="overflow_"] {
-  color: var(--zen-text-body) !important;
-}
-
-/* Unread channel: crisp medium weight (never chunky bold) */
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="modeUnreadImportant_"] [class*="name_"],
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="modeUnreadImportant_"] [class*="name_"] *,
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="modeUnreadImportant_"] [class*="overflow_"] {
   color: var(--zen-text-primary) !important;
-  font-weight: 500 !important;
 }
 
-/* Selected channel pill: skinned like Voice Roster Card w/ top-left sky-cyan radial glow! */
+/* Muted channel: quiet muted text */
+[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"][class*="modeMuted_"]:not([class*="modeConnected_"]) [class*="name_"],
+[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"][class*="modeMuted_"]:not([class*="modeConnected_"]) [class*="name_"] *,
+[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"][class*="modeMuted_"]:not([class*="modeConnected_"]) [class*="overflow_"],
+[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"][class*="modeMuted_"]:not([class*="modeConnected_"]) [class*="linkTop_"] > div:not([class*="iconContainer_"]):not([class*="children_"]) {
+  color: var(--zen-text-muted) !important;
+  font-weight: 400 !important;
+}
+
+/* Unread channel: crisp bright white text & icon (matches modeUnreadImportant_ and modeUnread_) */
+[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"][class*="modeUnread"]:not([class*="modeConnected_"]) [class*="name_"],
+[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"][class*="modeUnread"]:not([class*="modeConnected_"]) [class*="name_"] *,
+[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"][class*="modeUnread"]:not([class*="modeConnected_"]) [class*="overflow_"],
+[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"][class*="modeUnread"]:not([class*="modeConnected_"]) [class*="linkTop_"] > div:not([class*="iconContainer_"]):not([class*="children_"]) {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"][class*="modeUnread"]:not([class*="modeConnected_"]) [class*="icon_"] {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Selected channel pill: Human Kit v3 Quiet Elevated Active Pill (`#2e2e36` + subtle lift) */
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="modeSelected_"]:not([class*="modeConnected_"]) {
-  background-color: var(--zen-card-bg) !important;
-  background-image: radial-gradient(
-    95% 140% at 0% 0%,
-    rgba(56, 189, 248, 0.16) 0%,
-    rgba(56, 189, 248, 0.045) 55%,
-    transparent 100%
-  ) !important;
-  background-repeat: no-repeat !important;
-  border-color: rgba(56, 189, 248, 0.22) !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28) !important;
+  background-color: var(--zen-pill-bg) !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: var(--zen-pill-shadow) !important;
 }
 
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="modeSelected_"]:not([class*="modeConnected_"]) [class*="name_"],
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="modeSelected_"]:not([class*="modeConnected_"]) [class*="name_"] *,
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="modeSelected_"]:not([class*="modeConnected_"]) [class*="overflow_"] {
-  color: var(--zen-text-primary) !important;
+  color: #ffffff !important;
   font-weight: 500 !important;
 }
 
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="modeSelected_"]:not([class*="modeConnected_"]) [class*="icon_"] {
-  color: var(--zen-cyan) !important;
+  color: #ffffff !important;
 }
 
 /* Hide noisy "Set a channel status ✏️" sub-row inside sidebar voice channels too */
@@ -2170,20 +2282,28 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
 /* Bottom user / profile / settings pod card (stays right in its home at the bottom of the Left Sidebar!) */
 [class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"]) [class*="panels_"] {
   background-color: var(--zen-card-bg) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background-image: radial-gradient(
+    80% 76px at 50% 0px,
+    var(--zen-neutral-sheen) 0%,
+    transparent 100%
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-clip: padding-box !important;
+  border: 1px solid var(--zen-border-color) !important;
   border-radius: var(--zen-card-radius) !important;
-  box-shadow: var(--zen-shadow-float) !important;
+  box-shadow: var(--zen-card-shadow) !important;
   overflow: visible !important;
 }
 
 [class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"]) [class*="panels_"]:has([class*="rtcConnectionStatus"]) {
   background-image: radial-gradient(
-    85% 90px at 0% 0%,
-    rgba(62, 224, 127, 0.14) 0%,
+    82% 76px at 50% 0px,
+    rgba(62, 224, 127, 0.13) 0%,
     rgba(62, 224, 127, 0.04) 55%,
     transparent 100%
   ) !important;
   background-repeat: no-repeat !important;
+  background-clip: padding-box !important;
 }
 
 [class*="sidebar_"]:has([class*="guilds_"]) [class*="panels_"] [class*="rtcConnectionStatus"] *,
@@ -2269,7 +2389,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   transition: width 0s linear calc(var(--zen-transition-speed) + var(--zen-open-delay)) !important;
 }
 
-/* Floating Zen squircle card inside the Right Drawer */
+/* Floating Human Kit v3 card inside the Right Drawer */
 [class*="base_"] [class*="page_"] [class*="container_"]:has(> [class*="membersWrap_"]) > [class*="membersWrap_"],
 [class*="base_"] [class*="page_"] [class*="chat_"] > [class*="content_"] > [class*="membersWrap_"] > [class*="members_"],
 [class*="base_"] [class*="page_"] [class*="profilePanel_"] > *,
@@ -2280,9 +2400,16 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   height: 100% !important;
   box-sizing: border-box !important;
   background-color: var(--zen-bar-bg) !important;
+  background-image: radial-gradient(
+    80% 95px at 50% 0px,
+    var(--zen-neutral-sheen) 0%,
+    transparent 100%
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-clip: padding-box !important;
   border: 1px solid var(--zen-viewport-border) !important;
   border-radius: var(--zen-radius) !important;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.56) !important;
   overflow: hidden !important;
 }
 
@@ -2290,17 +2417,17 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   width: 100% !important;
   min-width: 0 !important;
   height: 100% !important;
-  background-color: var(--zen-bar-bg) !important;
+  background-color: transparent !important;
   border-radius: var(--zen-radius) !important;
   overflow-x: hidden !important;
 }
 
 [class*="membersWrap_"] [class*="membersGroup_"] {
-  font-family: var(--zen-font-mono) !important;
-  font-size: 10px !important;
+  font-family: var(--zen-font-ui) !important;
+  font-size: 10.5px !important;
   font-weight: 600 !important;
   text-transform: uppercase !important;
-  letter-spacing: 0.08em !important;
+  letter-spacing: 0.06em !important;
   color: var(--zen-text-muted) !important;
   padding: 16px 14px 6px !important;
   height: auto !important;
@@ -2309,17 +2436,18 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
 [class*="membersWrap_"] [class*="member_"] {
   background: transparent !important;
   margin: 1px 8px !important;
-  border-radius: 8px !important;
+  border-radius: var(--zen-control-radius) !important;
 }
 
 [class*="membersWrap_"] [class*="member_"] [class*="layout_"] {
   height: 36px !important;
   padding: 0 8px !important;
-  border-radius: 8px !important;
+  border-radius: var(--zen-control-radius) !important;
+  transition: background-color 0.12s ease !important;
 }
 
 [class*="membersWrap_"] [class*="member_"]:hover [class*="layout_"] {
-  background-color: var(--zen-panel-bg) !important;
+  background-color: var(--zen-hover-bg) !important;
 }
 
 [class*="membersWrap_"] [class*="member_"] [class*="avatar_"] {
@@ -2342,38 +2470,125 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
 
 
 /* ==========================================================================
-   9. CORNER-SAFE FLOATING INSET SCROLLBARS
+   9. HUMAN KIT v3 OPAQUE MENUS & EXPAND-ON-USE AUTO-HIDING SCROLLBARS
    ========================================================================== */
-main[class*="chatContent_"] [class*="scroller_"]::-webkit-scrollbar,
+/* Crisp opaque context menus & dropdowns (zero blue left-notch on hover) */
+[class*="layerContainer_"] [class*="menu_"] {
+  background-color: var(--zen-card-bg) !important;
+  border: 1px solid var(--zen-border-strong) !important;
+  border-radius: var(--zen-card-radius) !important;
+  padding: 5px !important;
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+[class*="layerContainer_"] [class*="menu_"] [class*="item_"] {
+  border-radius: 7px !important;
+  font-family: var(--zen-font-ui) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  transition: background-color 0.11s ease, color 0.11s ease !important;
+}
+
+[class*="layerContainer_"] [class*="menu_"] [class*="item_"][class*="focused_"]:not([class*="colorDanger_"]) {
+  background-color: var(--zen-hover-bg) !important;
+  color: var(--zen-text-primary) !important;
+}
+
+[class*="layerContainer_"] [class*="menu_"] [class*="item_"][class*="colorDanger_"][class*="focused_"] {
+  background-color: rgba(255, 69, 58, 0.22) !important;
+  color: var(--zen-danger-text) !important;
+}
+
+/* Keep the 62px Server Rail scrollbar-free so server icons stay dead-center */
+[class*="sidebar_"] [class*="guilds_"] [class*="scroller_"]::-webkit-scrollbar,
+[class*="sidebar_"] [class*="guilds_"] ::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Expand-on-use auto-hiding scrollbars (main chat: 12px gutter -> 3px wake -> 7px pill) */
+main[class*="chatContent_"] [class*="scroller_"]::-webkit-scrollbar {
+  width: 12px !important;
+  height: 12px !important;
+}
+
+/* Slimmer 8px gutter for compact drawers & voice roster so narrow lists aren't squeezed */
 [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"]::-webkit-scrollbar,
-[class*="sidebar_"]:has([class*="guilds_"]) ::-webkit-scrollbar,
+[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="scroller_"]::-webkit-scrollbar,
 [class*="members_"]::-webkit-scrollbar {
   width: 8px !important;
+  height: 8px !important;
 }
 
 main[class*="chatContent_"] [class*="scroller_"]::-webkit-scrollbar-track,
 [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"]::-webkit-scrollbar-track,
-[class*="sidebar_"]:has([class*="guilds_"]) ::-webkit-scrollbar-track,
+[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="scroller_"]::-webkit-scrollbar-track,
 [class*="members_"]::-webkit-scrollbar-track {
   background: transparent !important;
-  margin: 12px 0 !important;
+  margin-block: 10px !important;
 }
 
-main[class*="chatContent_"] [class*="scroller_"]::-webkit-scrollbar-thumb,
-[class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"]::-webkit-scrollbar-thumb,
-[class*="sidebar_"]:has([class*="guilds_"]) ::-webkit-scrollbar-thumb,
-[class*="members_"]::-webkit-scrollbar-thumb {
-  background-color: var(--zen-scrollbar-thumb) !important;
-  border: 2px solid transparent !important;
-  background-clip: padding-box !important;
+main[class*="chatContent_"] [class*="scroller_"]::-webkit-scrollbar-thumb {
   border-radius: 999px !important;
+  background-color: transparent !important;
+  border: 4.5px solid transparent !important;
+  background-clip: content-box !important;
+  transition: background-color 0.22s ease, border-width 0.14s ease !important;
 }
 
-main[class*="chatContent_"] [class*="scroller_"]::-webkit-scrollbar-thumb:hover,
+[class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"]::-webkit-scrollbar-thumb,
+[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="scroller_"]::-webkit-scrollbar-thumb,
+[class*="members_"]::-webkit-scrollbar-thumb {
+  border-radius: 999px !important;
+  background-color: transparent !important;
+  border: 2.5px solid transparent !important;
+  background-clip: content-box !important;
+  transition: background-color 0.22s ease, border-width 0.14s ease !important;
+}
+
+/* Wake sleek 3px pill when hovering the scrollable container */
+main[class*="chatContent_"] [class*="scroller_"]:hover::-webkit-scrollbar-thumb {
+  background-color: var(--zen-scrollbar-thumb) !important;
+  border: 4px solid transparent !important;
+  background-clip: content-box !important;
+}
+
+[class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"]:hover::-webkit-scrollbar-thumb,
+[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="scroller_"]:hover::-webkit-scrollbar-thumb,
+[class*="members_"]:hover::-webkit-scrollbar-thumb {
+  background-color: var(--zen-scrollbar-thumb) !important;
+  border: 2.5px solid transparent !important;
+  background-clip: content-box !important;
+}
+
+/* Expand smoothly when hovering or dragging the thumb itself */
+main[class*="chatContent_"] [class*="scroller_"]::-webkit-scrollbar-thumb:hover {
+  background-color: var(--zen-scrollbar-thumb-hover) !important;
+  border: 2.5px solid transparent !important;
+  background-clip: content-box !important;
+}
+
 [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"]::-webkit-scrollbar-thumb:hover,
-[class*="sidebar_"]:has([class*="guilds_"]) ::-webkit-scrollbar-thumb:hover,
+[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="scroller_"]::-webkit-scrollbar-thumb:hover,
 [class*="members_"]::-webkit-scrollbar-thumb:hover {
   background-color: var(--zen-scrollbar-thumb-hover) !important;
+  border: 1.5px solid transparent !important;
+  background-clip: content-box !important;
+}
+
+main[class*="chatContent_"] [class*="scroller_"]::-webkit-scrollbar-thumb:active {
+  background-color: var(--zen-scrollbar-thumb-active) !important;
   border: 2px solid transparent !important;
-  background-clip: padding-box !important;
+  background-clip: content-box !important;
+}
+
+[class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"]::-webkit-scrollbar-thumb:active,
+[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="scroller_"]::-webkit-scrollbar-thumb:active,
+[class*="members_"]::-webkit-scrollbar-thumb:active {
+  background-color: var(--zen-scrollbar-thumb-active) !important;
+  border: 1px solid transparent !important;
+  background-clip: content-box !important;
 }
