@@ -181,8 +181,10 @@ body,
   -webkit-font-smoothing: antialiased !important;
 }
 
-#app-mount *:not(code):not(pre):not([class*="code"]) {
-  font-feature-settings: "cv05" 1, "cv11" 1;
+#app-mount code,
+#app-mount pre,
+#app-mount [class*="code"] {
+  font-feature-settings: normal;
 }
 
 [class*="base_"]:has(> [class*="content_"] > [class*="sidebar_"]) {
@@ -247,6 +249,7 @@ body,
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.03),
     0 4px 18px rgba(0, 0, 0, 0.14) !important;
+  contain: layout style paint !important;
 }
 
 main[class*="chatContent_"] [class*="messagesWrapper_"],
@@ -1299,32 +1302,18 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   /* Outer 1px border ignores hit-testing so 100% of hover pixels belong to modeConnected_ or list_! */
   pointer-events: none !important;
 
-  /* Counter-offset matches closed Left Floating Sidebar translate3d on the GPU compositor */
-  transform: translate3d(calc(var(--zen-guilds-width) + var(--zen-channels-width) + var(--zen-frame-width) + 32px), 0, 0) !important;
+  /* Counter-offset matches closed Left Floating Sidebar translate3d on the GPU compositor
+     (driven by --zen-counter-x / --zen-drawer-delay inherited from sidebar_ — zero duplicate :has()!) */
+  transform: translate3d(var(--zen-counter-x), 0, 0) !important;
   will-change: transform !important;
-  transition: transform var(--zen-transition-speed) var(--zen-easing) var(--zen-close-delay) !important;
-}
-
-/* Cancel counter-offset in lockstep when Left Sidebar slides open on the GPU */
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"]):hover:not(:has(
-  [class*="modeConnected_"]:is(:hover, :focus-within),
-  [class*="modeConnected_"] ~ *:is(:hover, :focus-within),
-  [class*="containerDefault_"] > [class*="list_"]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="connection_"] [class*="subtext_"]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="buttons_"] button[aria-label*="Mute" i]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="buttons_"] button[aria-label*="Deafen" i]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="actionButtons_"] > button:nth-of-type(2):is(:hover, :focus-within),
-  [class*="panels_"] button[aria-label*="Disconnect" i]:is(:hover, :focus-within)
-)) [class*="containerDefault_"]:has([class*="modeConnected_"]) {
-  transform: translate3d(0, 0, 0) !important;
-  transition-delay: var(--zen-open-delay) !important;
+  transition: transform var(--zen-transition-speed) var(--zen-easing) var(--zen-drawer-delay) !important;
 }
 
 [class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]):hover {
   border-color: rgba(62, 224, 127, 0.24) !important;
 }
 
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="modeConnected_"] {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="modeConnected_"] {
   pointer-events: auto !important;
   width: 100% !important;
   max-width: 100% !important;
@@ -1346,14 +1335,12 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   transition: background-color 0.14s ease !important;
 }
 
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="modeConnected_"]:hover {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="modeConnected_"]:hover {
   background-color: rgba(255, 255, 255, 0.03) !important;
 }
 
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="modeConnected_"] > div,
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="modeConnected_"] [class*="link_"],
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="modeConnected_"] [class*="linkTop_"],
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="modeConnected_"] [class*="mainContent_"] {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="modeConnected_"] > div,
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="modeConnected_"] :is([class*="link_"], [class*="linkTop_"], [class*="mainContent_"]) {
   display: flex !important;
   align-items: center !important;
   justify-content: flex-start !important;
@@ -1369,15 +1356,12 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
 }
 
 /* Remove the green dot on the Top-Right Voice Card header */
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="modeConnected_"] [class*="iconContainer_"] {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="modeConnected_"] [class*="iconContainer_"] {
   display: none !important;
 }
 
 /* Compact 12px voice channel name matching the sleek user list typography (+ ellipsis) */
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="modeConnected_"] [class*="name_"],
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="modeConnected_"] [class*="name_"] *,
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="modeConnected_"] [class*="overflow_"],
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="modeConnected_"] [class*="linkTop_"] > div:not([class*="iconContainer_"]):not([class*="children_"]) {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="modeConnected_"] :is([class*="name_"], [class*="name_"] *, [class*="overflow_"], [class*="linkTop_"] > div:not([class*="iconContainer_"]):not([class*="children_"])) {
   display: block !important;
   flex: 1 1 0% !important;
   min-width: 0 !important;
@@ -1393,7 +1377,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   line-height: 1.25 !important;
 }
 
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="modeConnected_"] [class*="children_"] {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="modeConnected_"] [class*="children_"] {
   flex: 0 0 auto !important;
   margin-left: 8px !important;
   white-space: nowrap !important;
@@ -1404,10 +1388,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   color: var(--zen-ok) !important;
 }
 
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="subtitle_"],
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="status_"],
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="channelInfo_"] button,
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="actionIcon_"] {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="modeConnected_"] :is([class*="subtitle_"], [class*="status_"], [class*="channelInfo_"] button, [class*="actionIcon_"]) {
   display: none !important;
 }
 
@@ -1424,7 +1405,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   box-sizing: border-box !important;
 }
 
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="voiceUser_"] {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"] [class*="voiceUser_"] {
   height: 30px !important;
   min-height: 30px !important;
   margin: 0 0 3px 0 !important;
@@ -1432,11 +1413,11 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   border-radius: 8px !important;
 }
 
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="voiceUser_"]:last-child {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"] [class*="voiceUser_"]:last-child {
   margin-bottom: 0 !important;
 }
 
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="voiceUser_"] [class*="content_"] {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"] [class*="voiceUser_"] [class*="content_"] {
   margin: 0 !important;
   padding: 0 7px !important;
   height: 30px !important;
@@ -1447,15 +1428,15 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   transition: background-color 0.14s ease !important;
 }
 
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="voiceUser_"]:hover [class*="content_"] {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"] [class*="voiceUser_"]:hover [class*="content_"] {
   background-color: rgba(255, 255, 255, 0.05) !important;
 }
 
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="voiceUser_"]:has([class*="avatarSpeaking_"]) [class*="content_"] {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"] [class*="voiceUser_"]:has([class*="avatarSpeaking_"]) [class*="content_"] {
   background-color: rgba(62, 224, 127, 0.085) !important;
 }
 
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="userAvatar_"] {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"] [class*="userAvatar_"] {
   width: 21px !important;
   height: 21px !important;
   min-width: 21px !important;
@@ -1463,7 +1444,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   border-radius: 999px !important;
 }
 
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="avatarSpeaking_"] {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"] [class*="avatarSpeaking_"] {
   box-shadow:
     inset 0 0 0 0 transparent,
     0 0 0 1.5px var(--zen-card-bg),
@@ -1471,7 +1452,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
     0 0 10px rgba(62, 224, 127, 0.42) !important;
 }
 
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="username_"] {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"] [class*="username_"] {
   font-family: var(--zen-font-ui) !important;
   font-size: 12px !important;
   font-weight: 500 !important;
@@ -1479,12 +1460,12 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   color: var(--zen-text-secondary) !important;
 }
 
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="usernameSpeaking_"] {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"] [class*="usernameSpeaking_"] {
   color: var(--zen-text-primary) !important;
   font-weight: 600 !important;
 }
 
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) [class*="icons_"] {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"] [class*="icons_"] {
   margin-left: auto !important;
   gap: 4px !important;
 }
@@ -1495,8 +1476,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
    shortcuts into clean 43x24px slots inside the Top-Right Voice Card (zero double-transform!) */
 /* Unlock wrapper div/span inside `panels_` so the 4 `position: fixed` shortcuts escape cleanly */
 [class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]),
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) div,
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) span {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) :is(div, span) {
   transform: none !important;
   contain: none !important;
   overflow: visible !important;
@@ -1505,13 +1485,15 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
 
 /* Re-enable clean ellipsis truncation on the "Voice Connected" label AND the Game/Stream Activity panel
    inside bottom-left `panels_` so long stream/window titles never bleed over icons or into chat! */
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="inner_"],
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="labelWrapper_"],
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="lineClamp1_"],
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="activityPanel_"],
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="activityPanel_"] div,
 [class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) > [class*="panel_"],
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) > [class*="panel_"] div {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) > [class*="panel_"] div,
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) :is(
+  [class*="inner_"],
+  [class*="labelWrapper_"],
+  [class*="lineClamp1_"],
+  [class*="activityPanel_"],
+  [class*="activityPanel_"] div
+) {
   min-width: 0 !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
@@ -1519,10 +1501,12 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
 }
 
 /* Shared 43x24px Studio squircle button styling for ONLY the 4 voice shortcuts (zero double-transform!) */
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="buttons_"] button[aria-label*="Mute" i],
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="buttons_"] button[aria-label*="Deafen" i],
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="actionButtons_"] > button:nth-of-type(2),
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) button[aria-label*="Disconnect" i] {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) :where(
+  [class*="buttons_"] button[aria-label*="Mute" i],
+  [class*="buttons_"] button[aria-label*="Deafen" i],
+  [class*="actionButtons_"] > button:nth-of-type(2),
+  button[aria-label*="Disconnect" i]
+) {
   position: fixed !important;
   top: calc(var(--zen-frame-width) + 12px + 40px) !important;
   right: auto !important;
@@ -1551,11 +1535,11 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   color: #f5f5f7 !important;
   pointer-events: auto !important;
 
-  /* Lockstep GPU counter-transform matching the Top-Right Voice Card */
-  transform: translate3d(calc(var(--zen-guilds-width) + var(--zen-channels-width) + var(--zen-frame-width) + 32px), 0, 0) !important;
+  /* Lockstep GPU counter-transform inherited from sidebar_ */
+  transform: translate3d(var(--zen-counter-x), 0, 0) !important;
   will-change: transform !important;
   transition:
-    transform var(--zen-transition-speed) var(--zen-easing) var(--zen-close-delay),
+    transform var(--zen-transition-speed) var(--zen-easing) var(--zen-drawer-delay),
     background-color 0.12s ease,
     color 0.12s ease,
     filter 0.1s ease !important;
@@ -1583,12 +1567,16 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
 }
 
 /* Dead-center inner wrappers, Lottie icons & SVGs inside all 4 shortcut pills */
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="buttons_"] button[aria-label*="Mute" i] > *,
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="buttons_"] button[aria-label*="Deafen" i] > *,
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="actionButtons_"] > button:nth-of-type(2) > *,
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="actionButtons_"] > button:nth-of-type(2) [class*="lottieIcon_"],
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) button[aria-label*="Disconnect" i] > *,
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) button[aria-label*="Disconnect" i] [class*="lottieIcon_"] {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) :is(
+  [class*="buttons_"] button[aria-label*="Mute" i],
+  [class*="buttons_"] button[aria-label*="Deafen" i],
+  [class*="actionButtons_"] > button:nth-of-type(2),
+  button[aria-label*="Disconnect" i]
+) > *,
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) :is(
+  [class*="actionButtons_"] > button:nth-of-type(2),
+  button[aria-label*="Disconnect" i]
+) [class*="lottieIcon_"] {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -1599,10 +1587,12 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   line-height: 0 !important;
 }
 
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="buttons_"] button[aria-label*="Mute" i] svg,
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="buttons_"] button[aria-label*="Deafen" i] svg,
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="actionButtons_"] > button:nth-of-type(2) svg,
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) button[aria-label*="Disconnect" i] svg {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) :where(
+  [class*="buttons_"] button[aria-label*="Mute" i],
+  [class*="buttons_"] button[aria-label*="Deafen" i],
+  [class*="actionButtons_"] > button:nth-of-type(2),
+  button[aria-label*="Disconnect" i]
+) svg {
   width: 15px !important;
   height: 15px !important;
   margin: 0 !important;
@@ -1615,24 +1605,27 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   height: 16px !important;
 }
 
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="buttons_"] button[aria-label*="Mute" i]:hover,
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="buttons_"] button[aria-label*="Deafen" i]:hover,
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="actionButtons_"] > button:nth-of-type(2):hover {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) :is(
+  [class*="buttons_"] button[aria-label*="Mute" i],
+  [class*="buttons_"] button[aria-label*="Deafen" i],
+  [class*="actionButtons_"] > button:nth-of-type(2)
+):hover {
   background-color: var(--zen-btn-hover) !important;
   border-color: transparent !important;
   color: #ffffff !important;
 }
 
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="buttons_"] button[aria-label*="Mute" i][aria-checked="true"],
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="buttons_"] button[aria-label*="Deafen" i][aria-checked="true"] {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="buttons_"] button:is([aria-label*="Mute" i], [aria-label*="Deafen" i])[aria-checked="true"] {
   background-color: rgba(255, 69, 58, 0.22) !important;
   color: var(--zen-danger-text) !important;
 }
 
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="buttons_"] button[aria-label*="Mute" i]:active,
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="buttons_"] button[aria-label*="Deafen" i]:active,
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="actionButtons_"] > button:nth-of-type(2):active,
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) button[aria-label*="Disconnect" i]:active {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) :is(
+  [class*="buttons_"] button[aria-label*="Mute" i],
+  [class*="buttons_"] button[aria-label*="Deafen" i],
+  [class*="actionButtons_"] > button:nth-of-type(2),
+  button[aria-label*="Disconnect" i]
+):active {
   filter: brightness(0.88) !important;
 }
 
@@ -1640,51 +1633,6 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   background-color: rgba(255, 69, 58, 0.3) !important;
   border-color: transparent !important;
   color: #ff8079 !important;
-}
-
-/* Cancel GPU counter-offset in lockstep when Left Sidebar opens */
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"]):has([class*="rtcConnectionStatus"]):hover:not(:has(
-  [class*="modeConnected_"]:is(:hover, :focus-within),
-  [class*="modeConnected_"] ~ *:is(:hover, :focus-within),
-  [class*="containerDefault_"] > [class*="list_"]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="connection_"] [class*="subtext_"]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="buttons_"] button[aria-label*="Mute" i]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="buttons_"] button[aria-label*="Deafen" i]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="actionButtons_"] > button:nth-of-type(2):is(:hover, :focus-within),
-  [class*="panels_"] button[aria-label*="Disconnect" i]:is(:hover, :focus-within)
-)) [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="buttons_"] button[aria-label*="Mute" i],
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"]):has([class*="rtcConnectionStatus"]):hover:not(:has(
-  [class*="modeConnected_"]:is(:hover, :focus-within),
-  [class*="modeConnected_"] ~ *:is(:hover, :focus-within),
-  [class*="containerDefault_"] > [class*="list_"]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="connection_"] [class*="subtext_"]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="buttons_"] button[aria-label*="Mute" i]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="buttons_"] button[aria-label*="Deafen" i]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="actionButtons_"] > button:nth-of-type(2):is(:hover, :focus-within),
-  [class*="panels_"] button[aria-label*="Disconnect" i]:is(:hover, :focus-within)
-)) [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="buttons_"] button[aria-label*="Deafen" i],
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"]):has([class*="rtcConnectionStatus"]):hover:not(:has(
-  [class*="modeConnected_"]:is(:hover, :focus-within),
-  [class*="modeConnected_"] ~ *:is(:hover, :focus-within),
-  [class*="containerDefault_"] > [class*="list_"]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="connection_"] [class*="subtext_"]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="buttons_"] button[aria-label*="Mute" i]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="buttons_"] button[aria-label*="Deafen" i]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="actionButtons_"] > button:nth-of-type(2):is(:hover, :focus-within),
-  [class*="panels_"] button[aria-label*="Disconnect" i]:is(:hover, :focus-within)
-)) [class*="panels_"]:has([class*="rtcConnectionStatus"]) [class*="actionButtons_"] > button:nth-of-type(2),
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"]):has([class*="rtcConnectionStatus"]):hover:not(:has(
-  [class*="modeConnected_"]:is(:hover, :focus-within),
-  [class*="modeConnected_"] ~ *:is(:hover, :focus-within),
-  [class*="containerDefault_"] > [class*="list_"]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="connection_"] [class*="subtext_"]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="buttons_"] button[aria-label*="Mute" i]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="buttons_"] button[aria-label*="Deafen" i]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="actionButtons_"] > button:nth-of-type(2):is(:hover, :focus-within),
-  [class*="panels_"] button[aria-label*="Disconnect" i]:is(:hover, :focus-within)
-)) [class*="panels_"]:has([class*="rtcConnectionStatus"]) button[aria-label*="Disconnect" i] {
-  transform: translate3d(0, 0, 0) !important;
-  transition-delay: var(--zen-open-delay) !important;
 }
 
 /* Standalone Top-Right Voice Pill (channel name + all 4 shortcuts) when browsing ANY other server or DMs! */
@@ -1710,13 +1658,12 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   background-clip: padding-box !important;
   box-shadow: var(--zen-shadow-float) !important;
   pointer-events: none !important;
-  transform: translate3d(calc(var(--zen-guilds-width) + var(--zen-channels-width) + var(--zen-frame-width) + 32px), 0, 0) !important;
-  transition: transform var(--zen-transition-speed) var(--zen-easing) var(--zen-close-delay) !important;
+  transform: translate3d(var(--zen-counter-x), 0, 0) !important;
+  transition: transform var(--zen-transition-speed) var(--zen-easing) var(--zen-drawer-delay) !important;
 }
 
 /* Pin the connected voice channel name from `panels_` right into the 35px header row when in another server/DM */
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="rtcConnectionStatus"]):not(:has([class*="modeConnected_"])) [class*="panels_"] [class*="connection_"] a[class*="channel_"],
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="rtcConnectionStatus"]):not(:has([class*="modeConnected_"])) [class*="panels_"] [class*="connection_"] [class*="subtext_"] {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="rtcConnectionStatus"]):not(:has([class*="modeConnected_"])) [class*="panels_"] [class*="connection_"] :is(a[class*="channel_"], [class*="subtext_"]) {
   position: fixed !important;
   top: calc(var(--zen-frame-width) + 12px) !important;
   left: calc(100vw - var(--zen-voice-card-width) - var(--zen-frame-width) - 12px) !important;
@@ -1738,8 +1685,8 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   pointer-events: auto !important;
-  transform: translate3d(calc(var(--zen-guilds-width) + var(--zen-channels-width) + var(--zen-frame-width) + 32px), 0, 0) !important;
-  transition: transform var(--zen-transition-speed) var(--zen-easing) var(--zen-close-delay) !important;
+  transform: translate3d(var(--zen-counter-x), 0, 0) !important;
+  transition: transform var(--zen-transition-speed) var(--zen-easing) var(--zen-drawer-delay) !important;
 }
 
 [class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="rtcConnectionStatus"]):not(:has([class*="modeConnected_"])) [class*="panels_"] [class*="connection_"] [class*="subtext_"] * {
@@ -1750,31 +1697,6 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   white-space: nowrap !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
-}
-
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"]):has([class*="rtcConnectionStatus"]):not(:has([class*="modeConnected_"])):hover:not(:has(
-  [class*="panels_"] [class*="connection_"] [class*="subtext_"]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="buttons_"] button[aria-label*="Mute" i]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="buttons_"] button[aria-label*="Deafen" i]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="actionButtons_"] > button:nth-of-type(2):is(:hover, :focus-within),
-  [class*="panels_"] button[aria-label*="Disconnect" i]:is(:hover, :focus-within)
-)) [class*="panels_"]::before,
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"]):has([class*="rtcConnectionStatus"]):not(:has([class*="modeConnected_"])):hover:not(:has(
-  [class*="panels_"] [class*="connection_"] [class*="subtext_"]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="buttons_"] button[aria-label*="Mute" i]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="buttons_"] button[aria-label*="Deafen" i]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="actionButtons_"] > button:nth-of-type(2):is(:hover, :focus-within),
-  [class*="panels_"] button[aria-label*="Disconnect" i]:is(:hover, :focus-within)
-)) [class*="panels_"] [class*="connection_"] a[class*="channel_"],
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"]):has([class*="rtcConnectionStatus"]):not(:has([class*="modeConnected_"])):hover:not(:has(
-  [class*="panels_"] [class*="connection_"] [class*="subtext_"]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="buttons_"] button[aria-label*="Mute" i]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="buttons_"] button[aria-label*="Deafen" i]:is(:hover, :focus-within),
-  [class*="panels_"] [class*="actionButtons_"] > button:nth-of-type(2):is(:hover, :focus-within),
-  [class*="panels_"] button[aria-label*="Disconnect" i]:is(:hover, :focus-within)
-)) [class*="panels_"] [class*="connection_"] [class*="subtext_"] {
-  transform: translate3d(0, 0, 0) !important;
-  transition-delay: var(--zen-open-delay) !important;
 }
 
 
@@ -1825,8 +1747,9 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   background: transparent !important;
   pointer-events: auto !important;
   -webkit-app-region: no-drag !important;
-  /* Restore trigger strip ONLY after the bar has completely slid closed (zero mid-close bounce!) */
-  transition: height 0s linear calc(var(--zen-transition-speed) + 0.59s) !important;
+  /* Restore trigger strip ONLY after the bar has completely slid closed (visibility avoids layout!) */
+  visibility: visible !important;
+  transition: visibility 0s linear calc(var(--zen-transition-speed) + 0.59s) !important;
 }
 
 [class*="base_"] > [class*="bar_"] [class*="leading_"] {
@@ -1915,8 +1838,8 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
 }
 
 [class*="base_"]:has(> [class*="content_"] > [class*="sidebar_"]) > [class*="bar_"]:hover::after {
-  height: 0px !important;
-  transition: height 0s linear calc(var(--zen-transition-speed) + var(--zen-open-delay)) !important;
+  visibility: hidden !important;
+  transition: visibility 0s linear calc(var(--zen-transition-speed) + var(--zen-open-delay)) !important;
 }
 
 
@@ -1927,7 +1850,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
       - #1b1b1d bordered active channel pill + cyan `#` + emerald connected VC
    ========================================================================== */
 /* Outer container touches x=0/y=0 with transparent 8px bezel padding so :hover NEVER drops at screen edge! */
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"]) {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] {
   position: fixed !important;
   grid-area: auto !important;
   grid-row: auto !important;
@@ -1951,15 +1874,21 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   box-shadow: none !important;
   overflow: visible !important;
 
-  /* Extra 32px offscreen tuck keeps inner squircle shadow 100% offscreen when closed (zero repaint hitch!) */
-  transform: translate3d(calc((var(--zen-guilds-width) + var(--zen-channels-width) + var(--zen-frame-width) + 32px) * -1), 0, 0) !important;
-  will-change: transform !important;
-  contain: none !important;
+  /* Inherited state tokens drive the Voice Card counter-transform & ::before strip in lockstep */
+  --zen-counter-x: calc(var(--zen-guilds-width) + var(--zen-channels-width) + var(--zen-frame-width) + 32px);
+  --zen-drawer-delay: var(--zen-close-delay);
+  --zen-edge-vis: visible;
+  --zen-edge-delay: calc(var(--zen-transition-speed) + var(--zen-close-delay) + 0.04s);
 
-  transition: transform var(--zen-transition-speed) var(--zen-easing) var(--zen-close-delay) !important;
+  /* Extra 32px offscreen tuck keeps inner squircle shadow 100% offscreen when closed (zero repaint hitch!) */
+  transform: translate3d(calc(var(--zen-counter-x) * -1), 0, 0) !important;
+  will-change: transform !important;
+  contain: layout style !important;
+
+  transition: transform var(--zen-transition-speed) var(--zen-easing) var(--zen-drawer-delay) !important;
 }
 
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"])::before {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"]::before {
   content: "" !important;
   position: absolute !important;
   top: 12px !important;
@@ -1968,76 +1897,66 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   width: calc(32px + var(--zen-hover-edge)) !important;
   background: transparent !important;
   pointer-events: auto !important;
-  /* Restore trigger strip ONLY after sidebar has fully slid shut (zero edge bounce!) */
-  transition: width 0s linear calc(var(--zen-transition-speed) + var(--zen-close-delay) + 0.04s) !important;
+  /* Toggle visibility (never width!) so hiding/restoring the trigger strip causes zero layout thrash */
+  visibility: var(--zen-edge-vis, visible) !important;
+  transition: visibility 0s linear var(--zen-edge-delay, 0s) !important;
 }
 
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"])::after,
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarResizeHandle_"] {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"]::after,
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="sidebarResizeHandle_"] {
   display: none !important;
 }
 
 /* Open Left Sidebar ONLY when hovering left sidebar/edge — NEVER when hovering Top-Right Voice Card or the 4 voice shortcuts!
-   (Hovering Profile / Settings ⚙ / Game Activity at the bottom of the Left Sidebar keeps the Left Sidebar open!) */
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"]):not(:has([class*="rtcConnectionStatus"])):hover,
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"]):has([class*="rtcConnectionStatus"]):hover:not(:has(
+   (Single rule drives sidebar_, ::before, and all Voice Card counter-transforms via CSS variables!) */
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:hover:not(:has([class*="rtcConnectionStatus"])),
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:hover:not(:has(
   [class*="modeConnected_"]:hover,
-  [class*="modeConnected_"] ~ *:hover,
   [class*="containerDefault_"] > [class*="list_"]:hover,
-  [class*="panels_"] [class*="connection_"] [class*="subtext_"]:hover,
-  [class*="panels_"] [class*="buttons_"] button[aria-label*="Mute" i]:hover,
-  [class*="panels_"] [class*="buttons_"] button[aria-label*="Deafen" i]:hover,
-  [class*="panels_"] [class*="actionButtons_"] > button:nth-of-type(2):hover,
-  [class*="panels_"] button[aria-label*="Disconnect" i]:hover
+  [class*="panels_"] :is(
+    [class*="connection_"] [class*="subtext_"],
+    [class*="buttons_"] button[aria-label*="Mute" i],
+    [class*="buttons_"] button[aria-label*="Deafen" i],
+    [class*="actionButtons_"] > button:nth-of-type(2),
+    button[aria-label*="Disconnect" i]
+  ):hover
 )) {
-  transform: translate3d(0, 0, 0) !important;
-  transition-delay: var(--zen-open-delay) !important;
-}
-
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"]):not(:has([class*="rtcConnectionStatus"])):hover::before,
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"]):has([class*="rtcConnectionStatus"]):hover:not(:has(
-  [class*="modeConnected_"]:hover,
-  [class*="modeConnected_"] ~ *:hover,
-  [class*="containerDefault_"] > [class*="list_"]:hover,
-  [class*="panels_"] [class*="connection_"] [class*="subtext_"]:hover,
-  [class*="panels_"] [class*="buttons_"] button[aria-label*="Mute" i]:hover,
-  [class*="panels_"] [class*="buttons_"] button[aria-label*="Deafen" i]:hover,
-  [class*="panels_"] [class*="actionButtons_"] > button:nth-of-type(2):hover,
-  [class*="panels_"] button[aria-label*="Disconnect" i]:hover
-))::before {
-  width: 0px !important;
-  transition: width 0s linear calc(var(--zen-transition-speed) + var(--zen-open-delay)) !important;
+  --zen-counter-x: 0px;
+  --zen-drawer-delay: var(--zen-open-delay);
+  --zen-edge-vis: hidden;
+  --zen-edge-delay: calc(var(--zen-transition-speed) + var(--zen-open-delay));
 }
 
 /* --- 7A. Server Rail (#0c0c0f Pod + 38px Squircle Tiles + Fixed 16px Voice Badge) --- */
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"]) [class*="guilds_"] {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="guilds_"] {
   width: var(--zen-guilds-width) !important;
   min-width: var(--zen-guilds-width) !important;
   background-color: var(--zen-rail-bg) !important;
   border: 1px solid var(--zen-viewport-border) !important;
   border-right: 1px solid var(--zen-border-faint) !important;
   border-radius: var(--zen-radius) 0 0 var(--zen-radius) !important;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.56) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.48) !important;
   padding-top: 10px !important;
   height: 100% !important;
   box-sizing: border-box !important;
+  contain: layout style paint !important;
 }
 
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="guilds_"] [class*="listItem_"] {
+[class*="sidebar_"] [class*="guilds_"] [class*="listItem_"] {
   width: var(--zen-guilds-width) !important;
   margin-bottom: 6px !important;
 }
 
 /* Only unmask the primary icon foreignObject (never badge foreignObjects!) */
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="guilds_"] [class*="blobContainer_"] > svg > foreignObject:first-of-type {
+[class*="sidebar_"] [class*="guilds_"] [class*="blobContainer_"] > svg > foreignObject:first-of-type {
   mask: none !important;
   -webkit-mask: none !important;
   border-radius: 10px !important;
 }
 
 /* Strictly target `img[class*="icon_"]` so badge SVGs (`svg[class*="icon_"]`) NEVER stretch to 38px! */
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="guilds_"] [class*="childWrapper_"],
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="guilds_"] img[class*="icon_"] {
+[class*="sidebar_"] [class*="guilds_"] [class*="childWrapper_"],
+[class*="sidebar_"] [class*="guilds_"] img[class*="icon_"] {
   width: 38px !important;
   height: 38px !important;
   border-radius: 10px !important;
@@ -2049,7 +1968,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
 }
 
 /* Fix server voice/screenshare corner notification badge (`16px` round emerald studio badge) */
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="guilds_"] [class*="iconBadge_"] {
+[class*="sidebar_"] [class*="guilds_"] [class*="iconBadge_"] {
   width: 16px !important;
   height: 16px !important;
   min-width: 16px !important;
@@ -2061,7 +1980,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   color: var(--zen-ok) !important;
 }
 
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="guilds_"] [class*="iconBadge_"] svg {
+[class*="sidebar_"] [class*="guilds_"] [class*="iconBadge_"] svg {
   width: 10px !important;
   height: 10px !important;
   background: transparent !important;
@@ -2070,14 +1989,14 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
 }
 
 /* Active server cyan accent pill */
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="guilds_"] [class*="pill_"] span {
+[class*="sidebar_"] [class*="guilds_"] [class*="pill_"] span {
   background-color: var(--zen-cyan) !important;
   width: 3px !important;
   border-radius: 0 4px 4px 0 !important;
 }
 
 /* --- 7B. Channel List (Human Kit v3 Quiet Nav Items + Elevated #2e2e36 Active Pill) --- */
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="sidebarList_"] {
   flex: 1 1 auto !important;
   width: var(--zen-channels-width) !important;
   min-width: 0 !important;
@@ -2094,37 +2013,36 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   border: 1px solid var(--zen-viewport-border) !important;
   border-left: none !important;
   border-radius: 0 var(--zen-radius) var(--zen-radius) 0 !important;
-  box-shadow: 12px 12px 28px rgba(0, 0, 0, 0.56) !important;
+  box-shadow: 10px 8px 20px rgba(0, 0, 0, 0.48) !important;
   overflow: hidden !important;
+  contain: layout style paint !important;
 }
 
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] nav[class*="container_"],
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="privateChannels_"] {
+[class*="sidebar_"] [class*="sidebarList_"] nav[class*="container_"],
+[class*="sidebar_"] [class*="sidebarList_"] [class*="privateChannels_"] {
   background-color: transparent !important;
 }
 
 /* Keep channel scroller transparent so server banners behind it are never covered! */
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="scroller_"] {
+[class*="sidebar_"] [class*="sidebarList_"] [class*="scroller_"] {
   background-color: transparent !important;
 }
 
 /* Server title header (Zero sharp chrome divider — transparent over server banners!) */
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] header[class*="header_"] {
+[class*="sidebar_"] [class*="sidebarList_"] header[class*="header_"] {
   background-color: transparent !important;
   border-bottom: none !important;
   box-shadow: none !important;
   height: 44px !important;
 }
 
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="hasBanner_"] header[class*="header_"] {
+[class*="sidebar_"] [class*="sidebarList_"] [class*="hasBanner_"] header[class*="header_"] {
   background-color: transparent !important;
   border-bottom: none !important;
 }
 
 /* Shorter proportional server banner height (112px for 224px channel list — stops right-side cropping!) */
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="animatedContainer_"],
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="bannerImage_"],
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="bannerImg_"] {
+[class*="sidebar_"] [class*="sidebarList_"] :is([class*="animatedContainer_"], [class*="bannerImage_"], [class*="bannerImg_"]) {
   height: 112px !important;
   max-height: 112px !important;
   width: 100% !important;
@@ -2134,13 +2052,11 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   background-position: center !important;
 }
 
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="hasBanner_"] [class*="scroller_"] > ul > div[style*="height: 84px"],
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="hasBanner_"] [class*="scroller_"] > div[style*="height: 84px"] {
+[class*="sidebar_"] [class*="sidebarList_"] [class*="hasBanner_"] [class*="scroller_"] > ul > div[style*="height: 84px"] {
   height: 62px !important;
 }
 
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] header[class*="header_"] h1,
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] header[class*="header_"] [class*="name_"] {
+[class*="sidebar_"] [class*="sidebarList_"] header[class*="header_"] :is(h1, [class*="name_"]) {
   font-family: var(--zen-font-display) !important;
   font-size: 14px !important;
   font-weight: 600 !important;
@@ -2150,8 +2066,8 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
 }
 
 /* Category labels (`TEXT`, `VOICE`) in Human Kit v3 Eyebrow typography (10.5px Uppercase) */
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] h3,
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="wrapperCommon_"] [class*="name_"] {
+[class*="sidebar_"] [class*="sidebarList_"] [class*="containerDefault_"] h3,
+[class*="sidebar_"] [class*="sidebarList_"] [class*="wrapperCommon_"] [class*="name_"] {
   font-family: var(--zen-font-ui) !important;
   font-size: 10.5px !important;
   font-weight: 600 !important;
@@ -2162,7 +2078,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
 
 /* ALL sidebar channel rows (excluding the permanently floating Top-Right Voice Card):
    Human Kit v3 `.hi-nav-item` 8px radius geometry */
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]) {
+[class*="sidebar_"] [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]) {
   margin: 2px 8px !important;
   padding: 0 !important;
   border-radius: var(--zen-control-radius) !important;
@@ -2173,7 +2089,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   transition: background-color 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease !important;
 }
 
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]) [class*="link_"] {
+[class*="sidebar_"] [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]) [class*="link_"] {
   padding: 5px 10px !important;
   margin: 0 !important;
   border-radius: var(--zen-control-radius) !important;
@@ -2181,7 +2097,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   text-align: left !important;
 }
 
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]) [class*="linkTop_"] {
+[class*="sidebar_"] [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]) [class*="linkTop_"] {
   display: flex !important;
   align-items: center !important;
   justify-content: flex-start !important;
@@ -2189,7 +2105,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
 }
 
 /* Uniform 16px icon column + 8px gap so every `#`, speaker, and lock channel aligns cleanly */
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]) [class*="iconContainer_"] {
+[class*="sidebar_"] [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]) [class*="iconContainer_"] {
   flex: 0 0 16px !important;
   width: 16px !important;
   min-width: 16px !important;
@@ -2200,16 +2116,13 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
 }
 
 /* Compact 13px `#` and `🔊` channel icons */
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]) [class*="iconContainer_"] svg {
+[class*="sidebar_"] [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]) [class*="iconContainer_"] svg {
   width: 13px !important;
   height: 13px !important;
 }
 
 /* Sleek 12.5px Medium channel names matching Human Kit v3 `.hi-nav-item` */
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]) [class*="name_"],
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]) [class*="name_"] *,
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]) [class*="overflow_"],
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]) [class*="linkTop_"] > div:not([class*="iconContainer_"]):not([class*="children_"]) {
+[class*="sidebar_"] [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]) :is([class*="name_"], [class*="name_"] *, [class*="overflow_"], [class*="linkTop_"] > div:not([class*="iconContainer_"]):not([class*="children_"])) {
   font-family: var(--zen-font-ui) !important;
   font-size: 12.5px !important;
   font-weight: 500 !important;
@@ -2220,56 +2133,46 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
 }
 
 /* Hover channel pill: clean flat matte `--bg-hover` (#252527) */
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]):hover {
+[class*="sidebar_"] [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]):hover {
   background-color: var(--zen-hover-bg) !important;
   background-image: none !important;
   border-color: transparent !important;
 }
 
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]):hover [class*="name_"],
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]):hover [class*="name_"] *,
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]):hover [class*="overflow_"] {
+[class*="sidebar_"] [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"]:not([class*="modeConnected_"]):hover :is([class*="name_"], [class*="name_"] *, [class*="overflow_"]) {
   color: var(--zen-text-primary) !important;
 }
 
 /* Muted channel: quiet muted text */
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"][class*="modeMuted_"]:not([class*="modeConnected_"]) [class*="name_"],
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"][class*="modeMuted_"]:not([class*="modeConnected_"]) [class*="name_"] *,
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"][class*="modeMuted_"]:not([class*="modeConnected_"]) [class*="overflow_"],
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"][class*="modeMuted_"]:not([class*="modeConnected_"]) [class*="linkTop_"] > div:not([class*="iconContainer_"]):not([class*="children_"]) {
+[class*="sidebar_"] [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"][class*="modeMuted_"]:not([class*="modeConnected_"]) :is([class*="name_"], [class*="name_"] *, [class*="overflow_"], [class*="linkTop_"] > div:not([class*="iconContainer_"]):not([class*="children_"])) {
   color: var(--zen-text-muted) !important;
   font-weight: 400 !important;
 }
 
 /* Unread channel: crisp bright white text & icon (matches modeUnreadImportant_ and modeUnread_) */
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"][class*="modeUnread"]:not([class*="modeConnected_"]) [class*="name_"],
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"][class*="modeUnread"]:not([class*="modeConnected_"]) [class*="name_"] *,
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"][class*="modeUnread"]:not([class*="modeConnected_"]) [class*="overflow_"],
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"][class*="modeUnread"]:not([class*="modeConnected_"]) [class*="linkTop_"] > div:not([class*="iconContainer_"]):not([class*="children_"]) {
+[class*="sidebar_"] [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"][class*="modeUnread"]:not([class*="modeConnected_"]) :is([class*="name_"], [class*="name_"] *, [class*="overflow_"], [class*="linkTop_"] > div:not([class*="iconContainer_"]):not([class*="children_"])) {
   color: #ffffff !important;
   font-weight: 600 !important;
 }
 
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"][class*="modeUnread"]:not([class*="modeConnected_"]) [class*="icon_"] {
+[class*="sidebar_"] [class*="sidebarList_"] [class*="containerDefault_"] [class*="wrapper_"][class*="modeUnread"]:not([class*="modeConnected_"]) [class*="icon_"] {
   color: rgba(255, 255, 255, 0.85) !important;
 }
 
 /* Selected channel pill: Human Kit v3 Quiet Elevated Active Pill (`#2e2e36` + subtle lift) */
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="modeSelected_"]:not([class*="modeConnected_"]) {
+[class*="sidebar_"] [class*="sidebarList_"] [class*="containerDefault_"] [class*="modeSelected_"]:not([class*="modeConnected_"]) {
   background-color: var(--zen-pill-bg) !important;
   background-image: none !important;
   border-color: transparent !important;
   box-shadow: var(--zen-pill-shadow) !important;
 }
 
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="modeSelected_"]:not([class*="modeConnected_"]) [class*="name_"],
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="modeSelected_"]:not([class*="modeConnected_"]) [class*="name_"] *,
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="modeSelected_"]:not([class*="modeConnected_"]) [class*="overflow_"] {
+[class*="sidebar_"] [class*="sidebarList_"] [class*="containerDefault_"] [class*="modeSelected_"]:not([class*="modeConnected_"]) :is([class*="name_"], [class*="name_"] *, [class*="overflow_"]) {
   color: #ffffff !important;
   font-weight: 500 !important;
 }
 
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="containerDefault_"] [class*="modeSelected_"]:not([class*="modeConnected_"]) [class*="icon_"] {
+[class*="sidebar_"] [class*="sidebarList_"] [class*="containerDefault_"] [class*="modeSelected_"]:not([class*="modeConnected_"]) [class*="icon_"] {
   color: #ffffff !important;
 }
 
@@ -2280,7 +2183,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
 }
 
 /* Bottom user / profile / settings pod card (stays right in its home at the bottom of the Left Sidebar!) */
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"]) [class*="panels_"] {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"] {
   background-color: var(--zen-card-bg) !important;
   background-image: radial-gradient(
     80% 76px at 50% 0px,
@@ -2295,7 +2198,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   overflow: visible !important;
 }
 
-[class*="base_"] > [class*="content_"] > [class*="sidebar_"]:has([class*="guilds_"]) [class*="panels_"]:has([class*="rtcConnectionStatus"]) {
+[class*="base_"] > [class*="content_"] > [class*="sidebar_"] [class*="panels_"]:has([class*="rtcConnectionStatus"]) {
   background-image: radial-gradient(
     82% 76px at 50% 0px,
     rgba(62, 224, 127, 0.13) 0%,
@@ -2306,8 +2209,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   background-clip: padding-box !important;
 }
 
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="panels_"] [class*="rtcConnectionStatus"] *,
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="panels_"] [class*="title_"] {
+[class*="sidebar_"] [class*="panels_"] :is([class*="rtcConnectionStatus"] *, [class*="title_"]) {
   font-family: var(--zen-font-ui) !important;
   font-size: 12px !important;
   font-weight: 500 !important;
@@ -2320,11 +2222,11 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
       catches cleanly at x = 100vw, and styles `ONLINE â€” N` like the Showcase!
    ========================================================================== */
 /* Outer container touches x=100vw/y=0 with transparent 8px bezel padding so :hover NEVER drops at screen edge! */
-[class*="base_"] [class*="page_"] [class*="container_"]:has(> [class*="membersWrap_"]),
-[class*="base_"] [class*="page_"] [class*="chat_"] > [class*="content_"] > [class*="membersWrap_"],
-[class*="base_"] [class*="page_"] [class*="profilePanel_"],
-[class*="base_"] [class*="page_"] [class*="chat_"] > [class*="content_"] > aside[class*="outer_"],
-[class*="base_"] [class*="page_"] [class*="tabBody_"] > [class*="nowPlayingColumn_"] {
+[class*="base_"] > [class*="content_"] > [class*="page_"] [class*="chat_"] > [class*="content_"] > [class*="container_"]:has(> [class*="membersWrap_"]),
+[class*="base_"] > [class*="content_"] > [class*="page_"] [class*="chat_"] > [class*="content_"] > [class*="membersWrap_"],
+[class*="base_"] > [class*="content_"] > [class*="page_"] [class*="profilePanel_"],
+[class*="base_"] > [class*="content_"] > [class*="page_"] [class*="chat_"] > [class*="content_"] > aside[class*="outer_"],
+[class*="base_"] > [class*="content_"] > [class*="page_"] [class*="tabBody_"] > [class*="nowPlayingColumn_"] {
   position: fixed !important;
   top: 0 !important;
   bottom: 0 !important;
@@ -2344,6 +2246,9 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   box-shadow: none !important;
   overflow: visible !important;
 
+  --zen-right-edge-vis: visible;
+  --zen-right-edge-delay: calc(var(--zen-transition-speed) + var(--zen-close-delay) + 0.04s);
+
   /* Extra 32px offscreen tuck keeps inner squircle shadow 100% offscreen when closed (zero repaint hitch!) */
   transform: translate3d(calc(100% + 32px), 0, 0) !important;
   will-change: transform !important;
@@ -2353,11 +2258,11 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
 }
 
 /* Full-height right-edge hover trigger strip pinned directly along x = 100vw - 12px .. 100vw */
-[class*="base_"] [class*="page_"] [class*="container_"]:has(> [class*="membersWrap_"])::before,
-[class*="base_"] [class*="page_"] [class*="chat_"] > [class*="content_"] > [class*="membersWrap_"]::before,
-[class*="base_"] [class*="page_"] [class*="profilePanel_"]::before,
-[class*="base_"] [class*="page_"] [class*="chat_"] > [class*="content_"] > aside[class*="outer_"]::before,
-[class*="base_"] [class*="page_"] [class*="tabBody_"] > [class*="nowPlayingColumn_"]::before {
+[class*="base_"] > [class*="content_"] > [class*="page_"] [class*="chat_"] > [class*="content_"] > [class*="container_"]:has(> [class*="membersWrap_"])::before,
+[class*="base_"] > [class*="content_"] > [class*="page_"] [class*="chat_"] > [class*="content_"] > [class*="membersWrap_"]::before,
+[class*="base_"] > [class*="content_"] > [class*="page_"] [class*="profilePanel_"]::before,
+[class*="base_"] > [class*="content_"] > [class*="page_"] [class*="chat_"] > [class*="content_"] > aside[class*="outer_"]::before,
+[class*="base_"] > [class*="content_"] > [class*="page_"] [class*="tabBody_"] > [class*="nowPlayingColumn_"]::before {
   content: "" !important;
   position: absolute !important;
   top: 12px !important;
@@ -2366,35 +2271,29 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   width: calc(32px + var(--zen-hover-edge)) !important;
   background: transparent !important;
   pointer-events: auto !important;
-  /* Restore trigger strip ONLY after right bar has fully slid shut (zero edge bounce!) */
-  transition: width 0s linear calc(var(--zen-transition-speed) + var(--zen-close-delay) + 0.04s) !important;
+  /* Toggle visibility (never width!) so hiding/restoring the trigger strip causes zero layout thrash */
+  visibility: var(--zen-right-edge-vis, visible) !important;
+  transition: visibility 0s linear var(--zen-right-edge-delay, 0s) !important;
 }
 
 /* Glide out smoothly ONLY on right-edge mouseover (no :focus-within so switching channels never pops it open!) */
-[class*="base_"] [class*="page_"] [class*="container_"]:has(> [class*="membersWrap_"]):hover,
-[class*="base_"] [class*="page_"] [class*="chat_"] > [class*="content_"] > [class*="membersWrap_"]:hover,
-[class*="base_"] [class*="page_"] [class*="profilePanel_"]:hover,
-[class*="base_"] [class*="page_"] [class*="chat_"] > [class*="content_"] > aside[class*="outer_"]:hover,
-[class*="base_"] [class*="page_"] [class*="tabBody_"] > [class*="nowPlayingColumn_"]:hover {
+[class*="base_"] > [class*="content_"] > [class*="page_"] [class*="chat_"] > [class*="content_"] > [class*="container_"]:has(> [class*="membersWrap_"]):hover,
+[class*="base_"] > [class*="content_"] > [class*="page_"] [class*="chat_"] > [class*="content_"] > [class*="membersWrap_"]:hover,
+[class*="base_"] > [class*="content_"] > [class*="page_"] [class*="profilePanel_"]:hover,
+[class*="base_"] > [class*="content_"] > [class*="page_"] [class*="chat_"] > [class*="content_"] > aside[class*="outer_"]:hover,
+[class*="base_"] > [class*="content_"] > [class*="page_"] [class*="tabBody_"] > [class*="nowPlayingColumn_"]:hover {
   transform: translate3d(0, 0, 0) !important;
   transition-delay: var(--zen-open-delay) !important;
-}
-
-[class*="base_"] [class*="page_"] [class*="container_"]:has(> [class*="membersWrap_"]):hover::before,
-[class*="base_"] [class*="page_"] [class*="chat_"] > [class*="content_"] > [class*="membersWrap_"]:hover::before,
-[class*="base_"] [class*="page_"] [class*="profilePanel_"]:hover::before,
-[class*="base_"] [class*="page_"] [class*="chat_"] > [class*="content_"] > aside[class*="outer_"]:hover::before,
-[class*="base_"] [class*="page_"] [class*="tabBody_"] > [class*="nowPlayingColumn_"]:hover::before {
-  width: 0px !important;
-  transition: width 0s linear calc(var(--zen-transition-speed) + var(--zen-open-delay)) !important;
+  --zen-right-edge-vis: hidden;
+  --zen-right-edge-delay: calc(var(--zen-transition-speed) + var(--zen-open-delay));
 }
 
 /* Floating Human Kit v3 card inside the Right Drawer */
-[class*="base_"] [class*="page_"] [class*="container_"]:has(> [class*="membersWrap_"]) > [class*="membersWrap_"],
-[class*="base_"] [class*="page_"] [class*="chat_"] > [class*="content_"] > [class*="membersWrap_"] > [class*="members_"],
-[class*="base_"] [class*="page_"] [class*="profilePanel_"] > *,
-[class*="base_"] [class*="page_"] [class*="chat_"] > [class*="content_"] > aside[class*="outer_"] > *,
-[class*="base_"] [class*="page_"] [class*="tabBody_"] > [class*="nowPlayingColumn_"] > * {
+[class*="base_"] > [class*="content_"] > [class*="page_"] [class*="chat_"] > [class*="content_"] > [class*="container_"]:has(> [class*="membersWrap_"]) > [class*="membersWrap_"],
+[class*="base_"] > [class*="content_"] > [class*="page_"] [class*="chat_"] > [class*="content_"] > [class*="membersWrap_"] > [class*="members_"],
+[class*="base_"] > [class*="content_"] > [class*="page_"] [class*="profilePanel_"] > *,
+[class*="base_"] > [class*="content_"] > [class*="page_"] [class*="chat_"] > [class*="content_"] > aside[class*="outer_"] > *,
+[class*="base_"] > [class*="content_"] > [class*="page_"] [class*="tabBody_"] > [class*="nowPlayingColumn_"] > * {
   width: 100% !important;
   min-width: 0 !important;
   height: 100% !important;
@@ -2409,8 +2308,9 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   background-clip: padding-box !important;
   border: 1px solid var(--zen-viewport-border) !important;
   border-radius: var(--zen-radius) !important;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.56) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.48) !important;
   overflow: hidden !important;
+  contain: layout style paint !important;
 }
 
 [class*="base_"] [class*="page_"] [class*="membersWrap_"] [class*="members_"] {
@@ -2517,7 +2417,7 @@ main[class*="chatContent_"] [class*="scroller_"]::-webkit-scrollbar {
 
 /* Slimmer 8px gutter for compact drawers & voice roster so narrow lists aren't squeezed */
 [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"]::-webkit-scrollbar,
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="scroller_"]::-webkit-scrollbar,
+[class*="sidebar_"] [class*="sidebarList_"] [class*="scroller_"]::-webkit-scrollbar,
 [class*="members_"]::-webkit-scrollbar {
   width: 8px !important;
   height: 8px !important;
@@ -2525,7 +2425,7 @@ main[class*="chatContent_"] [class*="scroller_"]::-webkit-scrollbar {
 
 main[class*="chatContent_"] [class*="scroller_"]::-webkit-scrollbar-track,
 [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"]::-webkit-scrollbar-track,
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="scroller_"]::-webkit-scrollbar-track,
+[class*="sidebar_"] [class*="sidebarList_"] [class*="scroller_"]::-webkit-scrollbar-track,
 [class*="members_"]::-webkit-scrollbar-track {
   background: transparent !important;
   margin-block: 10px !important;
@@ -2540,7 +2440,7 @@ main[class*="chatContent_"] [class*="scroller_"]::-webkit-scrollbar-thumb {
 }
 
 [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"]::-webkit-scrollbar-thumb,
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="scroller_"]::-webkit-scrollbar-thumb,
+[class*="sidebar_"] [class*="sidebarList_"] [class*="scroller_"]::-webkit-scrollbar-thumb,
 [class*="members_"]::-webkit-scrollbar-thumb {
   border-radius: 999px !important;
   background-color: transparent !important;
@@ -2557,7 +2457,7 @@ main[class*="chatContent_"] [class*="scroller_"]:hover::-webkit-scrollbar-thumb 
 }
 
 [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"]:hover::-webkit-scrollbar-thumb,
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="scroller_"]:hover::-webkit-scrollbar-thumb,
+[class*="sidebar_"] [class*="sidebarList_"] [class*="scroller_"]:hover::-webkit-scrollbar-thumb,
 [class*="members_"]:hover::-webkit-scrollbar-thumb {
   background-color: var(--zen-scrollbar-thumb) !important;
   border: 2.5px solid transparent !important;
@@ -2572,7 +2472,7 @@ main[class*="chatContent_"] [class*="scroller_"]::-webkit-scrollbar-thumb:hover 
 }
 
 [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"]::-webkit-scrollbar-thumb:hover,
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="scroller_"]::-webkit-scrollbar-thumb:hover,
+[class*="sidebar_"] [class*="sidebarList_"] [class*="scroller_"]::-webkit-scrollbar-thumb:hover,
 [class*="members_"]::-webkit-scrollbar-thumb:hover {
   background-color: var(--zen-scrollbar-thumb-hover) !important;
   border: 1.5px solid transparent !important;
@@ -2586,7 +2486,7 @@ main[class*="chatContent_"] [class*="scroller_"]::-webkit-scrollbar-thumb:active
 }
 
 [class*="sidebar_"] [class*="containerDefault_"]:has([class*="modeConnected_"]) > [class*="list_"]::-webkit-scrollbar-thumb:active,
-[class*="sidebar_"]:has([class*="guilds_"]) [class*="sidebarList_"] [class*="scroller_"]::-webkit-scrollbar-thumb:active,
+[class*="sidebar_"] [class*="sidebarList_"] [class*="scroller_"]::-webkit-scrollbar-thumb:active,
 [class*="members_"]::-webkit-scrollbar-thumb:active {
   background-color: var(--zen-scrollbar-thumb-active) !important;
   border: 1px solid transparent !important;
