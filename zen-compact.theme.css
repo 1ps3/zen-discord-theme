@@ -108,10 +108,10 @@ html.visual-refresh,
   --zen-scrollbar-thumb-hover: rgba(255, 255, 255, 0.42);
   --zen-scrollbar-thumb-active: rgba(255, 255, 255, 0.56);
 
-  /* Zen Compact + Human Kit v3 geometry (10px soft shell bezel & 13px inset canvas radius) */
-  --zen-frame-width: 10px;
-  --zen-radius: 13px;
-  --zen-card-radius: 10px;
+  /* Zen Compact geometry (8px Zen shell bezel & crisp 8px concentric viewport corners) */
+  --zen-frame-width: 8px;
+  --zen-radius: 8px;
+  --zen-card-radius: 9px;
   --zen-control-radius: 8px;
   --zen-hover-edge: 12px;
   --zen-titlebar-height: 36px;
@@ -234,7 +234,7 @@ body,
   contain: none !important;
 }
 
-/* Soft Floating Inset Canvas (#0c0c0f inside #101014 shell, 13px radius, crisp 1px border) */
+/* Soft Floating Inset Canvas (#0c0c0f inside #101014 shell, 8px Zen radius, crisp 1px border) */
 [class*="base_"] > [class*="content_"] > [class*="page_"] main[class*="chatContent_"] {
   position: relative !important;
   width: 100% !important;
@@ -1285,7 +1285,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   margin: 0 !important;
   padding: 0 !important;
   box-sizing: border-box !important;
-  border-radius: 12px !important;
+  border-radius: var(--zen-card-radius) !important;
   border: 1px solid rgba(255, 255, 255, 0.075) !important;
 
   /* Human Kit v3 Earned Emerald Glow Card (13% -> 4% -> 0%, padding-box clipped) */
@@ -1645,7 +1645,7 @@ main[class*="chatContent_"] [class*="jumpToPresentBar_"] button:last-child {
   height: 70px !important;
   z-index: 179 !important;
   box-sizing: border-box !important;
-  border-radius: 12px !important;
+  border-radius: var(--zen-card-radius) !important;
   border: 1px solid rgba(255, 255, 255, 0.075) !important;
   background-color: var(--zen-card-bg) !important;
   background-image: radial-gradient(
